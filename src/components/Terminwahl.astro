@@ -1,0 +1,98 @@
+---
+// Wochenweise Auswahl freier Termine: Blättern und je Tag die freien Uhrzeiten als Knöpfe.
+// Die Tage füllt src/scripts/terminwahl.ts. Benutzt auf der Buchungsseite und beim Verschieben (Terminseite).
+interface Props {
+  vorige: string;
+  naechste: string;
+}
+
+const { vorige, naechste } = Astro.props;
+---
+
+<div class="woche">
+  <button type="button" class="button button--sekundaer button--klein" data-woche="-1">{vorige}</button>
+  <p class="woche__titel" aria-live="polite" data-woche-titel></p>
+  <button type="button" class="button button--sekundaer button--klein" data-woche="1">{naechste}</button>
+</div>
+<div class="tage" data-tage></div>
+<p class="terminwahl__meldung" role="status" data-zeiten-status></p>
+
+<style>
+  .woche {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--raum-s);
+  }
+
+  /* Zeitraum über den beiden Blätter-Knöpfen */
+  .woche__titel {
+    flex-basis: 100%;
+    order: -1;
+    font-weight: 700;
+  }
+
+  .terminwahl__meldung:empty {
+    display: none;
+  }
+
+  .tage {
+    display: grid;
+    gap: var(--raum-s);
+  }
+
+  @media (min-width: 40em) {
+    .tage {
+      grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    }
+  }
+
+  /* Die Tage entstehen erst im Browser, daher :global */
+  .tage :global(.tag) {
+    display: grid;
+    align-content: start;
+    gap: var(--raum-2xs);
+    padding-top: var(--raum-xs);
+    border-top: 2px solid var(--farbe-linie);
+  }
+
+  .tage :global(.tag--leer) {
+    color: var(--farbe-text-leise);
+  }
+
+  .tage :global(.tag__titel) {
+    font-weight: 700;
+    font-size: var(--text-klein);
+  }
+
+  .tage :global(.tag__zeiten) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--raum-2xs);
+  }
+
+  .tage :global(.zeit) {
+    min-width: 4.5rem;
+    min-height: var(--beruehrziel);
+    padding: 0.4rem 0.75rem;
+    font: inherit;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--farbe-titel);
+    background: var(--farbe-hintergrund);
+    border: 1.5px solid var(--farbe-feldrand);
+    border-radius: var(--radius-klein);
+    cursor: pointer;
+  }
+
+  .tage :global(.zeit:hover) {
+    border-color: var(--farbe-titel);
+  }
+
+  .tage :global(.zeit[aria-pressed='true']) {
+    color: var(--farbe-auf-primaer);
+    background: var(--farbe-punkt);
+    border-color: var(--farbe-titel);
+  }
+</style>

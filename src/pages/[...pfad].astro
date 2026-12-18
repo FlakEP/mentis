@@ -4,6 +4,7 @@
 // Im Wartungsmodus (site.ts → WARTUNGSMODUS) entsteht nur die Startadresse mit der Platzhalterseite.
 import type { GetStaticPaths } from 'astro';
 import Buchungsseite from '../components/seiten/Buchungsseite.astro';
+import Terminseite from '../components/seiten/Terminseite.astro';
 import Kontaktseite from '../components/seiten/Kontaktseite.astro';
 import Leistungsseite from '../components/seiten/Leistungsseite.astro';
 import Rechtstextseite from '../components/seiten/Rechtstextseite.astro';
@@ -37,4 +38,5 @@ const { id, sprache } = Astro.props;
 {id === 'ueber_uns' && <UeberUnsSeite sprache={sprache} />}
 {id === 'kontakt' && <Kontaktseite sprache={sprache} />}
 {id === 'buchung' && <Buchungsseite sprache={sprache} />}
+{id === 'termin' && <Terminseite sprache={sprache} />}
 {(id === 'impressum' || id === 'datenschutz') && <Rechtstextseite art={id} sprache={sprache} />}

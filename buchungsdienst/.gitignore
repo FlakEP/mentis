@@ -1,0 +1,3 @@
+node_modules/
+# Passwörter der Kalender-Benutzer (nur auf dem Server)
+einrichtung/radicale/benutzer

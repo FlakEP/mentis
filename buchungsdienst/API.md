@@ -1,7 +1,7 @@
 # Schnittstelle des Buchungsdienstes (Entwurf)
 
 Die Buchungsseite der Website (`src/scripts/buchung.ts`) spricht mit dem eigenen Buchungsdienst über diese
-Adressen. Der Dienst selbst (Kalender in Radicale, E-Mails, Mitarbeitendenbereich) entsteht im nächsten Schritt.
+Adressen. Der Dienst selbst steht in `buchungsdienst/src/`, die Einrichtung in `buchungsdienst/ANLEITUNG.md`.
 Grundadresse: `BUCHUNG_API` in `src/config/buchung.ts`, z. B. `https://termine.mentis.uno`.
 
 Alle Zeitpunkte sind ISO-8601 mit Zeitzone. Angezeigt wird immer in Europe/Berlin.
@@ -46,9 +46,9 @@ Zeiten weniger als 24 Stunden in der Zukunft werden nicht angeboten.
 
 ## Termin verwalten (Links aus der E-Mail)
 
-Die Links führen auf eine Seite der Website (`/termin/?t=…`), die mit dem Dienst spricht:
+Die Links führen auf eine Seite der Website (`/termin/#…` bzw. `/en/appointment/#…`). Der Schlüssel steht hinter `#`, damit er nicht in Server-Protokollen der Website landet. Die Seite spricht mit dem Dienst:
 
-- `GET /v1/buchungen/{token}` – Art, Termin, Status, ob kostenfrei verschiebbar (bis 48 Stunden vorher)
+- `GET /v1/buchungen/{token}` – Art, Termin, Status, ob kostenfrei verschiebbar (bis 48 Stunden vorher); keine Kontaktdaten
 - `POST /v1/buchungen/{token}/bestaetigen`
 - `POST /v1/buchungen/{token}/absagen`
 - `POST /v1/buchungen/{token}/verschieben` mit `{ "start": "…" }`

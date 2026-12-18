@@ -146,6 +146,27 @@ export const buchungsseiteSchema = z.strictObject({
   ersatz: text,
 });
 
+export const terminseiteSchema = z.strictObject({
+  ...seitenBasis,
+  einstieg: seitenkopf,
+  laedt: text,
+  unbekannt: text,
+  art: z.strictObject({ online: text, vor_ort: text }),
+  status: z.strictObject({ vorlaeufig: text, bestaetigt: text }),
+  bestaetigen: text,
+  bestaetigt_text: text,
+  absagen: text,
+  absagen_frage: text,
+  absagen_ja: text,
+  abgesagt_text: text,
+  verschieben: text,
+  verschieben_knopf: text,
+  verschoben_text: text,
+  zu_spaet: text,
+  fehler: text,
+  neu_buchen: text,
+});
+
 export const rechtstextSchema = z.strictObject({
   ...seitenBasis,
   stand: text.optional(),

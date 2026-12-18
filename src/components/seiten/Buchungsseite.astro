@@ -9,6 +9,7 @@ import { holeBuchungsseite, holeKontaktdaten, holePakete, uebersetzer } from '..
 import type { ErstgespraechArt } from '../../lib/paket';
 import Betrag from '../Betrag.astro';
 import SeitenKopf from '../SeitenKopf.astro';
+import Terminwahl from '../Terminwahl.astro';
 import Text from '../Text.astro';
 
 interface Props {
@@ -105,17 +106,7 @@ const preise = Object.fromEntries(arten.map((art) => [art, erstgespraech.arten[a
                 <p class="schritt__leise" id="buchung-dauer">
                   <Text text={d.termin.dauer} />
                 </p>
-                <div class="woche">
-                  <button type="button" class="button button--sekundaer button--klein" data-woche="-1">
-                    {d.termin.vorige_woche}
-                  </button>
-                  <p class="woche__titel" aria-live="polite" data-woche-titel />
-                  <button type="button" class="button button--sekundaer button--klein" data-woche="1">
-                    {d.termin.naechste_woche}
-                  </button>
-                </div>
-                <div class="tage" data-tage />
-                <p class="schritt__meldung" role="status" data-zeiten-status />
+                <Terminwahl vorige={d.termin.vorige_woche} naechste={d.termin.naechste_woche} />
                 <p class="feld__fehler" id="buchung-termin-fehler" hidden data-fehler-termin />
               </fieldset>
 
@@ -238,9 +229,9 @@ const preise = Object.fromEntries(arten.map((art) => [art, erstgespraech.arten[a
       }
 
       {/* Bestätigung nach dem Buchen */}
-      <div class="erfolg" hidden tabindex="-1" data-erfolg>
+      <div class="erfolg" hidden tabindex="-1" data-buchung-erfolg>
         <h2>{d.erfolg.ueberschrift}</h2>
-        <p data-erfolg-text />
+        <p data-buchung-erfolg-text />
       </div>
     </div>
   </section>
@@ -330,10 +321,6 @@ const preise = Object.fromEntries(arten.map((art) => [art, erstgespraech.arten[a
     color: var(--farbe-text-leise);
   }
 
-  .schritt__meldung:empty {
-    display: none;
-  }
-
   /* Gesprächsart */
   .arten {
     display: grid;
@@ -384,80 +371,6 @@ const preise = Object.fromEntries(arten.map((art) => [art, erstgespraech.arten[a
     font-weight: 700;
     font-size: var(--text-gross);
     font-variant-numeric: lining-nums tabular-nums;
-  }
-
-  /* Wochenwahl */
-  .woche {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--raum-s);
-  }
-
-  /* Zeitraum über den beiden Blätter-Knöpfen */
-  .woche__titel {
-    flex-basis: 100%;
-    order: -1;
-    font-weight: 700;
-  }
-
-  .tage {
-    display: grid;
-    gap: var(--raum-s);
-  }
-
-  @media (min-width: 40em) {
-    .tage {
-      grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
-    }
-  }
-
-  .tage :global(.tag) {
-    display: grid;
-    align-content: start;
-    gap: var(--raum-2xs);
-    padding-top: var(--raum-xs);
-    border-top: 2px solid var(--farbe-linie);
-  }
-
-  .tage :global(.tag--leer) {
-    color: var(--farbe-text-leise);
-  }
-
-  .tage :global(.tag__titel) {
-    font-weight: 700;
-    font-size: var(--text-klein);
-  }
-
-  .tage :global(.tag__zeiten) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--raum-2xs);
-  }
-
-  .tage :global(.zeit) {
-    min-width: 4.5rem;
-    min-height: var(--beruehrziel);
-    padding: 0.4rem 0.75rem;
-    font: inherit;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    color: var(--farbe-titel);
-    background: var(--farbe-hintergrund);
-    border: 1.5px solid var(--farbe-feldrand);
-    border-radius: var(--radius-klein);
-    cursor: pointer;
-  }
-
-  .tage :global(.zeit:hover) {
-    border-color: var(--farbe-titel);
-  }
-
-  .tage :global(.zeit[aria-pressed='true']) {
-    color: var(--farbe-auf-primaer);
-    background: var(--farbe-punkt);
-    border-color: var(--farbe-titel);
   }
 
   /* Formularfelder (wie im Kontaktformular) */

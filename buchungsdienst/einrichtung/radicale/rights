@@ -1,0 +1,17 @@
+# Wer darf was in Radicale? Benutzt von radicale/config.
+# Der Buchungsdienst (Benutzer „buchungsdienst“) darf alle Kalender lesen und schreiben.
+[buchungsdienst]
+user: buchungsdienst
+collection: .*
+permissions: RrWw
+
+# Alle anderen sehen nur ihre eigenen Kalender
+[eigene-wurzel]
+user: .+
+collection:
+permissions: R
+
+[eigene]
+user: .+
+collection: {user}(/.*)?
+permissions: RrWw

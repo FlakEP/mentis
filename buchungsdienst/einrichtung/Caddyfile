@@ -1,0 +1,24 @@
+# HTTPS und Weiterleitung. Zertifikate holt Caddy automatisch (Let's Encrypt).
+# DOMAIN_TERMINE und DOMAIN_KALENDER stehen in .env, z. B. termine.mentis.uno und kalender.mentis.uno.
+{
+	# Keine Zugriffsprotokolle mit IP-Adressen
+	log {
+		level ERROR
+	}
+}
+
+{$DOMAIN_TERMINE} {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		Referrer-Policy "no-referrer"
+		X-Content-Type-Options "nosniff"
+	}
+	reverse_proxy dienst:8080
+}
+
+# Kalender für die Kalender-Apps der Mitarbeitenden (CalDAV)
+{$DOMAIN_KALENDER} {
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy radicale:5232
+}

@@ -1,0 +1,52 @@
+/* Gestaltung des Mitarbeitendenbereichs. Farben wie auf der Website (src/styles/tokens.css, Richtung „Lichtung“),
+   hier als eigene Werte, weil der Dienst getrennt von der Website läuft. Systemschrift, nichts wird nachgeladen. */
+:root {
+  --wald: #0f3b31;
+  --wald-tief: #0b2a23;
+  --lichtung: #f4f7f2;
+  --flaeche: #e6ebe4;
+  --linie: #c3cec6;
+  --text: #13211d;
+  --leise: #3e4f49;
+  --gelb: #f4c542;
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: var(--lichtung);
+  line-height: 1.5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.kopf { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; color: var(--lichtung); background: var(--wald-tief); }
+.marke { margin: 0; font-weight: 800; font-size: 1.25rem; }
+.marke span { font-weight: 400; color: var(--gelb); }
+.person { margin: 0; }
+.inhalt { max-width: 64rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; display: grid; gap: 2rem; }
+h1 { margin: 0; color: var(--wald); font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem); line-height: 1.1; }
+h2 { margin: 0 0 .75rem; color: var(--wald); font-size: 1.25rem; }
+.leise { margin: 0; color: var(--leise); max-width: 42rem; }
+.karte { padding: 1.5rem; background: var(--flaeche); border-top: 4px solid var(--wald); }
+.zeile { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+label { display: grid; gap: .25rem; font-weight: 600; }
+.wahl { display: flex; gap: .4rem; align-items: center; font-weight: 400; }
+fieldset { display: flex; gap: 1rem; margin: 0; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: .25rem; font-weight: 600; }
+input, select, button { font: inherit; min-height: 2.75rem; }
+input:not([type=checkbox]), select { padding: .4rem .6rem; border: 1.5px solid var(--leise); background: #fff; color: var(--text); }
+input[type=checkbox] { width: 1.2rem; height: 1.2rem; min-height: 0; accent-color: var(--wald); }
+button { padding: .5rem 1rem; border: 1.5px solid var(--wald); background: var(--gelb); color: var(--wald-tief); font-weight: 700; cursor: pointer; }
+button.leise-knopf { background: transparent; min-height: 2.25rem; padding: .25rem .6rem; font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--wald); outline-offset: 2px; }
+.meldung { margin: .75rem 0 0; font-weight: 600; }
+.meldung:empty { display: none; }
+.woche { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+.woche h2 { margin: 0; }
+.woche button { background: transparent; }
+.tage { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .75rem; }
+@media (min-width: 52em) { .tage { grid-template-columns: repeat(7, 1fr); } }
+.tag { padding: .75rem; background: #fff; border-top: 2px solid var(--linie); min-height: 8rem; }
+.tag h3 { margin: 0 0 .5rem; font-size: .95rem; }
+.tag ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; font-size: .9rem; }
+.fenster { padding: .4rem .5rem; background: #fbf0c9; border-left: 3px solid var(--gelb); display: grid; gap: .25rem; }
+.belegt { padding: .4rem .5rem; background: var(--flaeche); border-left: 3px solid var(--leise); color: var(--leise); }
+.leer { color: var(--leise); }

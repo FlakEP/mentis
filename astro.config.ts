@@ -22,7 +22,7 @@ const SPRACHVERSIONEN = new Map(
 );
 
 /** Seiten, die nicht in der Sitemap stehen sollen (sie haben außerdem „noindex“). */
-const NICHT_IN_SITEMAP = [SEITEN.impressum, SEITEN.datenschutz].flatMap((seite) => [seite.de, seite.en]);
+const NICHT_IN_SITEMAP = [SEITEN.impressum, SEITEN.datenschutz, SEITEN.termin].flatMap((seite) => [seite.de, seite.en]);
 
 /**
  * Prüft beim Start alle Dateien in inhalte/ und bricht den Build mit einer

@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Mitarbeitendenbereich des Buchungsdienstes: Zeitfenster für Erstgespräche freigeben und Höchstzahlen setzen.
+     Wird vom Dienst unter /intern ausgeliefert; Bedienung in app.js. Anmeldung mit den Radicale-Zugangsdaten. -->
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Mentis Uno · Termine freigeben</title>
+    <link rel="stylesheet" href="/intern/stil.css" />
+  </head>
+  <body>
+    <header class="kopf">
+      <p class="marke">mentis uno <span>intern</span></p>
+      <p class="person" id="person"></p>
+    </header>
+
+    <main class="inhalt">
+      <h1>Termine für Erstgespräche freigeben</h1>
+      <p class="leise">
+        Lege fest, wann du Erstgespräche übernehmen kannst. Gebucht wird nur innerhalb dieser Zeitfenster und nur,
+        solange in deinem Kalender „termine“ nichts anderes eingetragen ist.
+      </p>
+
+      <section class="karte" aria-labelledby="neu-titel">
+        <h2 id="neu-titel">Neues Zeitfenster</h2>
+        <form id="neu" class="zeile">
+          <label>Datum <input type="date" name="datum" required /></label>
+          <label>von <input type="time" name="von" required step="900" /></label>
+          <label>bis <input type="time" name="bis" required step="900" /></label>
+          <fieldset>
+            <legend>Gesprächsart</legend>
+            <label class="wahl"><input type="checkbox" name="online" checked /> online</label>
+            <label class="wahl"><input type="checkbox" name="vor_ort" checked /> vor Ort</label>
+          </fieldset>
+          <label>wöchentlich wiederholen
+            <select name="wochen">
+              <option value="1">nein</option>
+              <option value="4">4 Wochen</option>
+              <option value="8">8 Wochen</option>
+              <option value="12">12 Wochen</option>
+            </select>
+          </label>
+          <button type="submit">Freigeben</button>
+        </form>
+        <p class="meldung" id="neu-meldung" role="status"></p>
+      </section>
+
+      <section aria-labelledby="woche-titel">
+        <div class="woche">
+          <button type="button" id="zurueck">Vorige Woche</button>
+          <h2 id="woche-titel" aria-live="polite"></h2>
+          <button type="button" id="vor">Nächste Woche</button>
+        </div>
+        <ol class="tage" id="tage"></ol>
+      </section>
+
+      <section class="karte" aria-labelledby="grenzen-titel">
+        <h2 id="grenzen-titel">Höchstzahlen</h2>
+        <p class="leise">
+          Gezählt werden alle Termine in deinem Kalender „termine“, nicht nur Erstgespräche. Ist die Zahl erreicht,
+          wird an diesem Tag bzw. in dieser Woche nichts mehr gebucht. Leer lassen = keine Grenze.
+        </p>
+        <form id="grenzen" class="zeile">
+          <label>pro Tag <input type="number" name="maxProTag" min="0" inputmode="numeric" /></label>
+          <label>pro Woche <input type="number" name="maxProWoche" min="0" inputmode="numeric" /></label>
+          <button type="submit">Speichern</button>
+        </form>
+        <p class="meldung" id="grenzen-meldung" role="status"></p>
+      </section>
+    </main>
+    <script src="/intern/app.js" type="module"></script>
+  </body>
+</html>
