@@ -8,6 +8,7 @@ import type { z } from 'astro/zod';
 import { pruefeFragebogen } from './auswertung';
 import { pruefePakete } from './paket';
 import {
+  buchungsseiteSchema,
   kontaktSchema,
   leistungsseiteSchema,
   paketeSchema,
@@ -26,6 +27,7 @@ const SEITEN_SCHEMAS: Record<string, z.ZodType> = {
   'klinische-diagnostik.md': leistungsseiteSchema,
   'ueber-uns.md': ueberUnsSchema,
   'kontakt.md': kontaktSchema,
+  'buchung.md': buchungsseiteSchema,
   'impressum.md': rechtstextSchema,
   'datenschutz.md': rechtstextSchema,
 };

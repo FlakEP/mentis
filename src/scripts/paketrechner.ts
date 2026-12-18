@@ -102,6 +102,12 @@ function richteEin(bereich: HTMLElement) {
           : formatiereBetrag(gesamt, sprache);
       gesamtFeld.toggleAttribute("data-offen", gesamt === null);
     }
+    const buchen = bereich.querySelector<HTMLAnchorElement>("[data-buchen]");
+    if (buchen) {
+      const adresse = new URL(buchen.href, location.href);
+      adresse.searchParams.set("art", auswahl.erstgespraech);
+      buchen.href = adresse.pathname + adresse.search;
+    }
     const erstFeld = bereich.querySelector<HTMLElement>("[data-erst-preis]");
     const erstBetrag = betrag(rechnung.erstgespraech[auswahl.erstgespraech]);
     // Platzhalter bleiben wie gebaut stehen (nur im Entwurf sichtbar); echte Preise werden ersetzt
