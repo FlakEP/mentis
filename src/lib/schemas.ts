@@ -39,10 +39,27 @@ const seitenBasis = {
 
 export const startseiteSchema = z.strictObject({
   ...seitenBasis,
-  hero: z.strictObject({ ueberschrift: text, unterzeile: text }),
-  leistungen: z.strictObject({
+  hero: z.strictObject({
+    /** Kurze Zeile über den wechselnden Texten (die eigentliche h1 der Seite) */
     ueberschrift: text,
-    karten: z.array(z.strictObject({ titel: text, text, link: bereich })).min(1),
+    /** Bilder der Slideshow mit Text; bild = Dateiname in src/assets/bilder/ ohne Endung */
+    folien: z
+      .array(
+        z.strictObject({
+          bild: text,
+          ausschnitt: z.string().default('center'),
+          titel: text,
+          text,
+        }),
+      )
+      .min(1),
+  }),
+  netz: z.strictObject({ ueberschrift: text, text, beschreibung: text }),
+  profil: z.strictObject({
+    ueberschrift: text,
+    text,
+    bereiche: z.array(text).length(5),
+    hinweis: text,
   }),
   ablauf: z.strictObject({
     ueberschrift: text,
@@ -55,7 +72,7 @@ export const startseiteSchema = z.strictObject({
 
 export const leistungsseiteSchema = z.strictObject({
   ...seitenBasis,
-  selbsttests: z.array(text).length(2),
+  selbsttests: z.array(text).min(1).max(2),
   preis_ab: preis,
   dauer: text,
   krisenhinweis_anzeigen: z.boolean().default(false),
@@ -116,6 +133,11 @@ export const uiSchema = z.strictObject({
     hauptmenue: zweisprachig,
     zum_inhalt: zweisprachig,
     auf_dieser_seite: zweisprachig,
+  }),
+  slideshow: z.strictObject({
+    bild_zeigen: zweisprachig,
+    anhalten: zweisprachig,
+    fortsetzen: zweisprachig,
   }),
   buttons: z.strictObject({
     termin_anfragen: zweisprachig,

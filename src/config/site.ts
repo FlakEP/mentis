@@ -40,6 +40,18 @@ export type Bereich = 'adhs' | 'intelligenz' | 'klinisch';
 export const BEREICHE: Bereich[] = ['adhs', 'intelligenz', 'klinisch'];
 
 /**
+ * Bereiche, die zurzeit angeboten werden. Seiten, Menüpunkte, Preise und Formular-Anliegen
+ * der übrigen Bereiche werden nicht gebaut; ihre Inhalte bleiben in inhalte/ erhalten.
+ * ÄNDERN: einen Bereich hier wieder eintragen, um seine Seite erneut zu veröffentlichen.
+ */
+export const AKTIVE_BEREICHE: Bereich[] = ['adhs'];
+
+/** Ist eine Seite zurzeit Teil der Website? (Leistungsseiten nur, wenn ihr Bereich aktiv ist.) */
+export function istSeiteAktiv(id: SeitenId): boolean {
+  return (BEREICHE as string[]).includes(id) ? AKTIVE_BEREICHE.includes(id as Bereich) : true;
+}
+
+/**
  * Adressen der Seiten in beiden Sprachen und die zugehörige Inhaltsdatei
  * in inhalte/seiten/<sprache>/.
  * ÄNDERN: Hier stehen die URLs. Wer eine Adresse ändert, ändert sie nur hier.
@@ -69,7 +81,9 @@ export const SEITEN: Record<SeitenId, { de: string; en: string; datei: string }>
  * „Start“ fehlt bewusst: Das Logo führt zur Startseite.
  * ÄNDERN: Reihenfolge der Menüpunkte hier anpassen.
  */
-export const HAUPTNAVIGATION: SeitenId[] = ['adhs', 'intelligenz', 'klinisch', 'ueber_uns', 'kontakt'];
+export const HAUPTNAVIGATION: SeitenId[] = (
+  ['adhs', 'intelligenz', 'klinisch', 'ueber_uns', 'kontakt'] as SeitenId[]
+).filter(istSeiteAktiv);
 
 /** Anker (Sprungmarken) innerhalb der Seiten. */
 export const ANKER = {

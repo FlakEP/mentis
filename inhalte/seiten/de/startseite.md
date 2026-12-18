@@ -5,28 +5,43 @@
 #  unten. Platzhalter stehen in doppelten eckigen Klammern
 #  und beginnen mit dem Wort PLATZHALTER.
 # ===================================================================
-seitentitel: "Mentis Uno – Psychologische Diagnostik in Berlin"
-beschreibung: "Psychologische Diagnostik in Berlin: ADHS-, Intelligenz- und klinische Diagnostik für Erwachsene, Kinder und Jugendliche. Für Selbstzahler."
+seitentitel: "Mentis Uno – ADHS-Diagnostik für Erwachsene in Berlin"
+beschreibung: "ADHS-Diagnostik für Erwachsene in Berlin-Dahlem: standardisierte Tests, ausführliche Gespräche und ein schriftlicher Befund. Für Selbstzahler."
 
 hero:
-  ueberschrift: "*Klarheit* beginnt mit einer sorgfältigen Diagnostik."   # *Sternchen* = Akzentwort (kursiv, Terrakotta)
-  unterzeile: >-
-    Mentis Uno ist eine Praxis für psychologische Diagnostik in Berlin. Wir
-    untersuchen Fragen rund um ADHS, Intelligenz und psychische Gesundheit –
-    für Erwachsene, Kinder und Jugendliche.
+  ueberschrift: "ADHS-Diagnostik für Erwachsene in Berlin-Dahlem"
+  # Folien der Slideshow. bild = Datei in src/assets/bilder/ (ohne .jpg),
+  # ausschnitt = welcher Bildteil sichtbar bleibt (z. B. "70% center").
+  folien:
+    - bild: startbild
+      ausschnitt: "70% center"
+      titel: "Suchen Sie Ruhe und Fokus?"
+      text: "Wir klären bei Erwachsenen sorgfältig, ob hinter Unruhe und Konzentrationsproblemen eine ADHS steckt."
+    - bild: detailbild
+      ausschnitt: "center 45%"
+      titel: "Wir stellen scharf, was Sie beschäftigt."
+      text: "Standardisierte Tests, ausführliche Gespräche und ein schriftlicher Befund, den wir mit Ihnen besprechen."
+    - bild: netzwerk
+      ausschnitt: "center"
+      titel: "Jedes Gehirn ist anders vernetzt."
+      text: "Deshalb betrachten wir mehrere Bereiche getrennt und grenzen ADHS von anderen Ursachen ab."
 
-leistungen:
-  ueberschrift: "Unsere Schwerpunkte"
-  karten:
-    - titel: "ADHS-Diagnostik"
-      text: "Fundierte Abklärung von Aufmerksamkeit, Unruhe und Impulsivität – bei Erwachsenen sowie bei Kindern und Jugendlichen."
-      link: adhs
-    - titel: "Intelligenzdiagnostik"
-      text: "Ein differenziertes Bild Ihrer geistigen Stärken und Schwächen – etwa bei Verdacht auf Hochbegabung, bei Lernschwierigkeiten oder vor wichtigen Entscheidungen."
-      link: intelligenz
-    - titel: "Klinische Diagnostik"
-      text: "Sorgfältige Einordnung seelischer Beschwerden über ein breites Spektrum – als Grundlage für passende nächste Schritte."
-      link: klinisch
+netz:
+  ueberschrift: "Aufmerksamkeit hat viele Verbindungen"
+  text: >-
+    Konzentration, Planung und Impulskontrolle hängen von vielen Netzwerken
+    im Gehirn ab. Ähnliche Beschwerden können deshalb ganz unterschiedliche
+    Ursachen haben. Wir schauen genau hin, bevor wir ein Ergebnis festhalten.
+  beschreibung: "Schematisches Netz aus Nervenzellen in Form eines Gehirns"
+
+profil:
+  ueberschrift: "Ein Profil statt einer Vermutung"
+  text: >-
+    Wir untersuchen mehrere Bereiche getrennt voneinander. So sehen Sie, wo
+    Ihre Stärken liegen und wo Schwierigkeiten auftreten, und wir können ADHS
+    von anderen Ursachen abgrenzen.
+  bereiche: ["Aufmerksamkeit", "Organisation", "Impulskontrolle", "Arbeitsgedächtnis", "Belastung"]
+  hinweis: "Schematische Darstellung, keine echten Werte"
 
 ablauf:
   ueberschrift: "So läuft eine Diagnostik bei uns ab"
@@ -52,10 +67,8 @@ gutachten:
 selbsttests_teaser:
   ueberschrift: "Erst einmal selbst einschätzen?"
   text: >-
-    Zu jedem unserer Schwerpunkte gibt es einen kurzen, kostenlosen
-    Fragebogen – für Sie selbst oder für Ihr Kind. Er dauert nur wenige
-    Minuten und gibt eine erste Orientierung. Ihre Antworten bleiben auf
-    Ihrem Gerät.
+    Unser kurzer, kostenloser Fragebogen zu ADHS dauert nur wenige Minuten
+    und gibt eine erste Orientierung. Ihre Antworten bleiben auf Ihrem Gerät.
 
 kosten:
   ueberschrift: "Kosten und Abrechnung"
@@ -65,7 +78,7 @@ kosten:
 
 ## Willkommen bei Mentis Uno
 
-Manchmal begleitet einen über lange Zeit das Gefühl, dass etwas nicht ganz passt – in der Schule, im Studium, im Beruf oder im Miteinander mit anderen. Eine sorgfältige psychologische Diagnostik kann helfen, das eigene Erleben und Verhalten besser zu verstehen. Sie schafft eine verlässliche Grundlage für Entscheidungen: über Förderung, Behandlung oder den weiteren Weg.
+Manchmal begleitet einen über lange Zeit das Gefühl, dass etwas nicht ganz passt – im Studium, im Beruf, im Alltag oder im Miteinander mit anderen. Eine sorgfältige psychologische Diagnostik kann helfen, das eigene Erleben und Verhalten besser zu verstehen. Sie schafft eine verlässliche Grundlage für Entscheidungen: über Förderung, Behandlung oder den weiteren Weg.
 
 Wir nehmen uns Zeit für Ihr Anliegen. Wir arbeiten mit wissenschaftlich fundierten Verfahren und erklären unsere Ergebnisse so, dass Sie mit ihnen etwas anfangen können.
 

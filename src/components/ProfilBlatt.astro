@@ -1,0 +1,156 @@
+---
+// Schematisches Profilblatt (fünf Bereiche, markierter mittlerer Bereich, verbundene Punkte) im Sucher-Rahmen.
+// Beim Hinscrollen entfaltet es sich: Raster, Band, Punkte, zuletzt die Linie (src/scripts/sichtbar.ts).
+// Die Werte sind erfunden und rein illustrativ. Benutzt auf der Startseite.
+
+interface Props {
+  bereiche: string[];
+  hinweis: string;
+}
+
+const { bereiche, hinweis } = Astro.props;
+// Feste Beispielpositionen auf einer Skala (x im Raster 170–545), eine pro Bereich
+const xWerte = [370, 220, 420, 320, 270];
+const punkte = bereiche.map((name, i) => ({ name, x: xWerte[i] ?? 320, y: 40 + i * 56 }));
+const linie = punkte.map((p) => `${p.x},${p.y}`).join(' ');
+const beschreibung = `${hinweis}: ${bereiche.join(', ')}`;
+---
+
+<figure class="profil">
+  <svg class="profil__ecken" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 12V0h12M88 0h12v12M100 88v12H88M12 100H0V88" vector-effect="non-scaling-stroke"></path>
+  </svg>
+  <svg class="profil__blatt" viewBox="0 0 560 300" role="img" aria-label={beschreibung} data-sichtbar-animation>
+    <rect class="profil__band" x="245" y="10" width="150" height="280"></rect>
+    {
+      punkte.map((p, i) => (
+        <line class="profil__raster" pathLength="1" x1="170" y1={p.y} x2="545" y2={p.y} style={`--verzug: ${(0.1 + i * 0.08).toFixed(2)}s`} />
+      ))
+    }
+    {
+      punkte.map((p, i) => (
+        <text class="profil__name" x="0" y={p.y + 5} style={`--verzug: ${(0.1 + i * 0.08).toFixed(2)}s`}>
+          {p.name}
+        </text>
+      ))
+    }
+    <polyline class="profil__linie" pathLength="1" points={linie}></polyline>
+    {punkte.map((p, i) => <circle class="profil__punkt" cx={p.x} cy={p.y} r="8" style={`--verzug: ${(0.9 + i * 0.22).toFixed(2)}s`} />)}
+  </svg>
+  <figcaption class="profil__hinweis">{hinweis}</figcaption>
+</figure>
+
+<style>
+  .profil {
+    position: relative;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .profil__ecken {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--farbe-sucher);
+    stroke-width: 3px;
+  }
+
+  .profil__blatt {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .profil__band {
+    fill: var(--lichtung-200);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .profil__raster {
+    stroke: var(--lichtung-300);
+    stroke-width: 1;
+    stroke-dasharray: 1;
+  }
+
+  .profil__name {
+    font-family: var(--schrift-sans);
+    font-size: 15px;
+    fill: var(--farbe-text-leise);
+  }
+
+  .profil__linie {
+    fill: none;
+    stroke: var(--wald-700);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+  }
+
+  .profil__punkt {
+    fill: var(--signal-400);
+    stroke: var(--wald-700);
+    stroke-width: 3;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .profil__hinweis {
+    margin-top: var(--raum-2xs);
+    font-size: var(--text-klein);
+    color: var(--farbe-text-leise);
+  }
+
+  @keyframes profil-ziehen {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes profil-auftauchen {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes profil-breit {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes profil-ploppen {
+    0% {
+      transform: scale(0);
+    }
+    70% {
+      transform: scale(1.25);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .profil__blatt:global(.an) .profil__raster {
+      animation: profil-ziehen 0.8s ease-out var(--verzug) both;
+    }
+
+    .profil__blatt:global(.an) .profil__name {
+      animation: profil-auftauchen 0.6s ease-out var(--verzug) both;
+    }
+
+    .profil__blatt:global(.an) .profil__band {
+      animation: profil-breit 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both;
+    }
+
+    .profil__blatt:global(.an) .profil__punkt {
+      animation: profil-ploppen 0.5s ease-out var(--verzug) both;
+    }
+
+    .profil__blatt:global(.an) .profil__linie {
+      animation: profil-ziehen 1.3s ease-in-out 0.95s both;
+    }
+  }
+</style>

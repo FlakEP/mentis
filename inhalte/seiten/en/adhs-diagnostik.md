@@ -3,9 +3,9 @@
 #  ADHS-DIAGNOSTIK (Englisch)
 #  Übersetzung aus dem Deutschen – bitte prüfen.
 # ===================================================================
-seitentitel: "ADHD assessment for adults, children and adolescents in Berlin | Mentis Uno"
-beschreibung: "Thorough ADHD assessment in Berlin for adults, children and adolescents. With a free self-assessment. For self-paying clients."
-selbsttests: [adhs-selbst, adhs-fremd]
+seitentitel: "ADHD assessment for adults in Berlin | Mentis Uno"
+beschreibung: "Thorough ADHD assessment for adults in Berlin-Dahlem. With a free self-assessment. For self-paying clients."
+selbsttests: [adhs-selbst]   # adhs-fremd (Kinder) vorerst deaktiviert
 preis_ab: "450"   # nur die Zahl in Euro
 dauer: "two to three appointments"
 
@@ -26,8 +26,7 @@ Similar difficulties can also occur with stress, lack of sleep, depression, anxi
 ## Who is the assessment for?
 
 - Adults who recognise themselves in these descriptions or have long struggled with attention and organisation
-- Parents who wonder whether ADHD could be behind their child's difficulties
-- Adolescents who are finding school or training increasingly hard
+- Adults who are finding university, work or everyday life increasingly hard
 - People who would like an earlier diagnosis to be reviewed
 
 ## How does the assessment work?
@@ -42,8 +41,8 @@ Similar difficulties can also occur with stress, lack of sleep, depression, anxi
 
 - School reports, especially from primary school
 - Previous reports or medical letters
-- For children: exercise books, observations from school or nursery
+- Earlier assessments, for example a cognitive performance assessment
 
 ## Good to know
 
-We do not prescribe medication. However, our report can serve as a basis for further treatment, for example with a specialist in psychiatry or in child and adolescent psychiatry.
+We do not prescribe medication. However, our report can serve as a basis for further treatment, for example with a specialist in psychiatry.

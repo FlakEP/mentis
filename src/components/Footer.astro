@@ -1,8 +1,8 @@
 ---
 // Fußbereich jeder Seite (dunkel): Logo, Kurzbeschreibung, Selbstzahler-Hinweis, Links zu allen Seiten,
 // Kontaktdaten sowie Impressum und Datenschutz. Benutzt in src/layouts/Basis.astro.
-import { BEREICHE, seitenUrl, type Sprache } from '../config/site';
-import { bogenPaar } from '../lib/bogen';
+import { AKTIVE_BEREICHE, seitenUrl, type Sprache } from '../config/site';
+import GehirnNetz from './GehirnNetz.astro';
 import { holeKontaktdaten, uebersetzer } from '../lib/inhalte';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
@@ -16,14 +16,10 @@ const { sprache } = Astro.props;
 const t = await uebersetzer(sprache);
 const kontakt = await holeKontaktdaten(sprache);
 const jahr = new Date().getFullYear();
-const [deko1, deko2] = bogenPaar(300, 300, 240, -24, 0.9);
 ---
 
 <footer class="fuss" data-sperrbar>
-  <svg class="fuss__deko" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-    <path d={deko1} class="fuss__deko-bogen fuss__deko-bogen--1"></path>
-    <path d={deko2} class="fuss__deko-bogen fuss__deko-bogen--2"></path>
-  </svg>
+  <div class="fuss__deko"><GehirnNetz /></div>
 
   <div class="inhalt fuss__raster">
     <div class="fuss__marke">
@@ -36,7 +32,7 @@ const [deko1, deko2] = bogenPaar(300, 300, 240, -24, 0.9);
 
     <ul class="fuss__liste" role="list">
       {
-        BEREICHE.map((bereich) => (
+        AKTIVE_BEREICHE.map((bereich) => (
           <li>
             <a href={seitenUrl(bereich, sprache)}>{t(`navigation.${bereich}`)}</a>
           </li>
@@ -91,7 +87,7 @@ const [deko1, deko2] = bogenPaar(300, 300, 240, -24, 0.9);
   }
 
   .fuss :focus-visible {
-    outline-color: var(--sand-100);
+    outline-color: var(--lichtung-50);
   }
 
   .fuss a {
@@ -103,7 +99,7 @@ const [deko1, deko2] = bogenPaar(300, 300, 240, -24, 0.9);
     text-decoration-color: currentColor;
   }
 
-  /* Große, ruhige Bögen rechts im Hintergrund */
+  /* Großes, ruhiges Nervennetz rechts im Hintergrund */
   .fuss__deko {
     position: absolute;
     right: -14rem;
@@ -111,21 +107,7 @@ const [deko1, deko2] = bogenPaar(300, 300, 240, -24, 0.9);
     width: 40rem;
     height: auto;
     pointer-events: none;
-    opacity: 0.16;
-  }
-
-  .fuss__deko-bogen {
-    fill: none;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-  }
-
-  .fuss__deko-bogen--1 {
-    stroke: var(--sage-300);
-  }
-
-  .fuss__deko-bogen--2 {
-    stroke: var(--terra-300);
+    opacity: 0.14;
   }
 
   .fuss__raster {
@@ -193,7 +175,7 @@ const [deko1, deko2] = bogenPaar(300, 300, 240, -24, 0.9);
 
   .fuss__kontakt :global(.icon) {
     flex: none;
-    color: var(--sage-300);
+    color: var(--moos-300);
   }
 
   .fuss__unten {
@@ -205,7 +187,7 @@ const [deko1, deko2] = bogenPaar(300, 300, 240, -24, 0.9);
     gap: var(--raum-xs) var(--raum-l);
     margin-top: clamp(3rem, 2rem + 4vw, 5rem);
     padding-block: var(--raum-m);
-    border-top: var(--linie-duenn) solid color-mix(in srgb, var(--sand-100) 14%, transparent);
+    border-top: var(--linie-duenn) solid color-mix(in srgb, var(--lichtung-50) 14%, transparent);
     color: var(--farbe-footer-text-leise);
     font-size: var(--text-klein);
   }

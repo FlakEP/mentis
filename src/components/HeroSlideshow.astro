@@ -1,0 +1,334 @@
+---
+// Kopfbereich der Startseite: Bilder-Slideshow über die ganze Breite mit wechselndem Titel und Text,
+// darunter feste Buttons. Folien und Texte aus inhalte/seiten/<sprache>/startseite.md → hero.folien,
+// Bilder aus src/assets/bilder/ (werden beim Bauen in passende Größen und WebP umgerechnet).
+// Wechsel alle 7 Sekunden mit Pause-Taste; bei „Bewegung reduzieren“ kein automatischer Wechsel.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import { ANKER, kontaktUrl, type Sprache } from '../config/site';
+import { uebersetzer } from '../lib/inhalte';
+import Text from './Text.astro';
+
+interface Folie {
+  bild: string;
+  ausschnitt: string;
+  titel: string;
+  text: string;
+}
+
+interface Props {
+  sprache: Sprache;
+  ueberschrift: string;
+  folien: Folie[];
+}
+
+const { sprache, ueberschrift, folien } = Astro.props;
+const t = await uebersetzer(sprache);
+
+const dateien = import.meta.glob<{ default: ImageMetadata }>('../assets/bilder/*.{jpg,jpeg,png,webp}', { eager: true });
+const bildDatei = (name: string) => {
+  const eintrag = Object.entries(dateien).find(([pfad]) => pfad.split('/').pop()?.replace(/\.[a-z]+$/, '') === name);
+  if (!eintrag) throw new Error(`Bild src/assets/bilder/${name}.jpg fehlt (startseite.md → hero.folien).`);
+  return eintrag[1].default;
+};
+
+const breiten = [800, 1400, 2000];
+const bilder = await Promise.all(
+  folien.map(async (folie) => {
+    const quelle = bildDatei(folie.bild);
+    const varianten = await Promise.all(
+      breiten.filter((b) => b <= quelle.width).map((b) => getImage({ src: quelle, width: b, format: 'webp', quality: 72 })),
+    );
+    return {
+      src: varianten.at(-1)!.src,
+      srcset: varianten.map((v, i) => `${v.src} ${breiten[i]}w`).join(', '),
+    };
+  }),
+);
+---
+
+<section class="buehne dunkel dunkel--tief" data-hero data-buehne aria-labelledby="buehne-titel">
+  <div class="buehne__bilder" aria-hidden="true">
+    {
+      bilder.map((bild, i) => (
+        <img
+          class="buehne__bild"
+          src={bild.src}
+          srcset={bild.srcset}
+          sizes="100vw"
+          alt=""
+          loading={i === 0 ? 'eager' : 'lazy'}
+          fetchpriority={i === 0 ? 'high' : undefined}
+          decoding="async"
+          style={`object-position: ${folien[i]!.ausschnitt}`}
+          data-folie-bild={i}
+          data-aktiv={i === 0 ? '' : undefined}
+        />
+      ))
+    }
+  </div>
+  <div class="buehne__schleier" aria-hidden="true"></div>
+
+  <div class="inhalt buehne__inhalt">
+    <h1 id="buehne-titel" class="buehne__zeile">{ueberschrift}</h1>
+    <div class="buehne__texte" aria-live="off" data-folie-texte>
+      {
+        folien.map((folie, i) => (
+          <div class="buehne__text" data-folie-text={i} data-aktiv={i === 0 ? '' : undefined} aria-hidden={i === 0 ? undefined : 'true'}>
+            <p class="buehne__titel"><Text text={folie.titel} /></p>
+            <p class="buehne__unterzeile"><Text text={folie.text} /></p>
+          </div>
+        ))
+      }
+    </div>
+    <div class="buehne__aktionen">
+      <a class="button button--primaer" href={kontaktUrl(sprache)} data-kontakt-oeffnen>{t('buttons.termin_anfragen')}</a>
+      <a class="button button--sekundaer" href={`#${ANKER.selbsteinschaetzung}`}>{t('buttons.selbsttest_starten')}</a>
+    </div>
+    {
+      folien.length > 1 && (
+        <div class="buehne__steuerung" data-folie-steuerung hidden>
+          {folien.map((_, i) => (
+            <button type="button" class="buehne__punkt" data-folie-waehlen={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <span class="nur-screenreader">{t('slideshow.bild_zeigen', { nummer: i + 1, anzahl: folien.length })}</span>
+            </button>
+          ))}
+          <button
+            type="button"
+            class="buehne__pause"
+            data-folie-pause
+            data-text-anhalten={t('slideshow.anhalten')}
+            data-text-fortsetzen={t('slideshow.fortsetzen')}
+            aria-label={t('slideshow.anhalten')}
+          >
+            <svg class="buehne__pause-zeichen" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><rect x="2" y="1" width="3.5" height="12"></rect><rect x="8.5" y="1" width="3.5" height="12"></rect></svg>
+            <svg class="buehne__play-zeichen" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 1l10 6-10 6z"></path></svg>
+          </button>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  // Slideshow: wechselt Bild und Text, Punkte zum Springen, Pause-Taste. Ohne JavaScript bleibt Folie 1 stehen.
+  const WECHSEL_MS = 7000;
+  document.querySelectorAll<HTMLElement>('[data-buehne]').forEach((buehne) => {
+    const bilder = [...buehne.querySelectorAll<HTMLElement>('[data-folie-bild]')];
+    const texte = [...buehne.querySelectorAll<HTMLElement>('[data-folie-text]')];
+    const punkte = [...buehne.querySelectorAll<HTMLButtonElement>('[data-folie-waehlen]')];
+    const pause = buehne.querySelector<HTMLButtonElement>('[data-folie-pause]');
+    const steuerung = buehne.querySelector<HTMLElement>('[data-folie-steuerung]');
+    if (bilder.length < 2 || !pause || !steuerung) return;
+    steuerung.hidden = false;
+
+    const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let aktuell = 0;
+    let laeuft = !ruhig.matches;
+    let zeitgeber: number | undefined;
+
+    const zeige = (nummer: number) => {
+      aktuell = (nummer + bilder.length) % bilder.length;
+      bilder.forEach((el, i) => el.toggleAttribute('data-aktiv', i === aktuell));
+      texte.forEach((el, i) => {
+        el.toggleAttribute('data-aktiv', i === aktuell);
+        if (i === aktuell) el.removeAttribute('aria-hidden');
+        else el.setAttribute('aria-hidden', 'true');
+      });
+      punkte.forEach((el, i) => el.setAttribute('aria-pressed', String(i === aktuell)));
+    };
+
+    const planen = () => {
+      window.clearInterval(zeitgeber);
+      if (laeuft) zeitgeber = window.setInterval(() => zeige(aktuell + 1), WECHSEL_MS);
+      pause.toggleAttribute('data-pausiert', !laeuft);
+      pause.setAttribute('aria-label', (laeuft ? pause.dataset.textAnhalten : pause.dataset.textFortsetzen) ?? '');
+    };
+
+    punkte.forEach((el, i) =>
+      el.addEventListener('click', () => {
+        zeige(i);
+        planen();
+      }),
+    );
+    pause.addEventListener('click', () => {
+      laeuft = !laeuft;
+      planen();
+    });
+    ruhig.addEventListener('change', () => {
+      laeuft = !ruhig.matches;
+      planen();
+    });
+    planen();
+  });
+</script>
+
+<style>
+  .buehne {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: min(46rem, 92svh);
+    display: flex;
+    align-items: center;
+  }
+
+  .buehne__bilder,
+  .buehne__schleier {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .buehne__bild {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.08);
+    transition:
+      opacity 1.4s ease,
+      transform 0s linear 1.4s;
+  }
+
+  .buehne__bild[data-aktiv] {
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      opacity 1.4s ease,
+      transform 8s linear;
+  }
+
+  /* Abdunklung links und oben, damit Text und Menü gut lesbar bleiben */
+  .buehne__schleier {
+    background:
+      linear-gradient(180deg, rgb(8 32 26 / 0.6) 0, rgb(8 32 26 / 0) 10rem),
+      linear-gradient(90deg, rgb(8 32 26 / 0.9) 0%, rgb(8 32 26 / 0.62) 45%, rgb(8 32 26 / 0.1) 80%);
+  }
+
+  @media (max-width: 47.99em) {
+    .buehne__schleier {
+      background: rgb(8 32 26 / 0.66);
+    }
+  }
+
+  .buehne__inhalt {
+    padding-block: clamp(3.5rem, 2rem + 6vw, 7rem);
+  }
+
+  .buehne__zeile {
+    font-family: var(--schrift-sans);
+    font-size: var(--text-basis);
+    font-weight: 650;
+    font-stretch: 100%;
+    letter-spacing: 0;
+    line-height: 1.4;
+    color: var(--text-auf-dunkel-leise);
+    margin-bottom: var(--raum-m);
+  }
+
+  .buehne__texte {
+    display: grid;
+    max-width: 38rem;
+  }
+
+  .buehne__text {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+  }
+
+  .buehne__text[data-aktiv] {
+    opacity: 1;
+  }
+
+  .buehne__titel {
+    font-family: var(--schrift-titel);
+    font-size: clamp(2.5rem, 1.4rem + 4.6vw, 4.75rem);
+    font-weight: 800;
+    font-stretch: 125%;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    hyphens: manual;
+  }
+
+  .buehne__unterzeile {
+    margin-top: var(--raum-l);
+    font-size: var(--text-gross);
+    line-height: 1.55;
+    max-width: 34em;
+    color: var(--text-auf-dunkel-leise);
+  }
+
+  .buehne__aktionen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--raum-s);
+    margin-top: var(--raum-xl);
+  }
+
+  .buehne__steuerung {
+    display: flex;
+    align-items: center;
+    gap: var(--raum-3xs);
+    margin-top: var(--raum-2xl);
+  }
+
+  .buehne__steuerung[hidden] {
+    display: none;
+  }
+
+  .buehne__punkt {
+    display: grid;
+    place-items: center;
+    width: var(--beruehrziel);
+    height: var(--beruehrziel);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .buehne__punkt::before {
+    content: '';
+    width: 1.75rem;
+    height: 4px;
+    background: var(--moos-400);
+    transition: background-color var(--dauer-mittel) ease;
+  }
+
+  .buehne__punkt[aria-pressed='true']::before {
+    background: var(--signal-400);
+  }
+
+  .buehne__pause {
+    display: grid;
+    place-items: center;
+    width: var(--beruehrziel);
+    height: var(--beruehrziel);
+    margin-left: var(--raum-xs);
+    border: 2px solid var(--text-auf-dunkel-leise);
+    background: none;
+    color: var(--text-auf-dunkel);
+    cursor: pointer;
+  }
+
+  .buehne__pause svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+  }
+
+  .buehne__play-zeichen,
+  .buehne__pause[data-pausiert] .buehne__pause-zeichen {
+    display: none;
+  }
+
+  .buehne__pause[data-pausiert] .buehne__play-zeichen {
+    display: block;
+  }
+</style>

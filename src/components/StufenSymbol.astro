@@ -1,31 +1,30 @@
 ---
-// Dezentes Symbol für die Ergebnisstufe einer Selbsteinschätzung: drei ineinanderliegende Bogenpaare
-// wie in der Bildmarke, davon 1 bis 3 betont (in Sage-Tönen, bewusst nicht rot oder grün). Reine Deko, die Stufe steht als Text daneben.
-// Benutzt in src/components/Selbsttest.astro.
-import { bogenPaar } from '../lib/bogen';
+// Dezentes Symbol für die Ergebnisstufe einer Selbsteinschätzung: drei ineinanderliegende Sucher-Rahmen
+// wie in der Bildmarke, davon 1 bis 3 betont (in Waldgrün, bewusst nicht rot oder grün als Ampel).
+// Reine Deko, die Stufe steht als Text daneben. Benutzt in src/components/Selbsttest.astro.
 
 interface Props {
-  /** wie viele Bögen gefüllt sind (1 bis gesamt) */
+  /** wie viele Rahmen betont sind (1 bis gesamt) */
   stufe: number;
   gesamt?: number;
 }
 
 const { stufe, gesamt = 3 } = Astro.props;
-const ringe = Array.from({ length: gesamt }, (_, index) => ({
-  pfade: bogenPaar(32, 32, 11 + index * 9, index * -14),
-  gefuellt: index < stufe,
-}));
+// Rahmen von innen nach außen; Schenkellänge wächst mit
+const rahmen = Array.from({ length: gesamt }, (_, index) => {
+  const a = 32 - (10 + index * 9);
+  const b = 64 - a;
+  const l = 5 + index * 2;
+  return {
+    pfad: `M${a} ${a + l}V${a}h${l}M${b - l} ${a}h${l}v${l}M${b} ${b - l}v${l}h-${l}M${a + l} ${b}h-${l}v-${l}`,
+    betont: index < stufe,
+  };
+});
 ---
 
 <svg class="stufensymbol" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-  {
-    ringe.map((ring) =>
-      ring.pfade.map((pfad) => (
-        <path d={pfad} class:list={['stufensymbol__bogen', { 'stufensymbol__bogen--an': ring.gefuellt }]} />
-      )),
-    )
-  }
-  <circle cx="32" cy="32" r="3.5" class="stufensymbol__punkt"></circle>
+  {rahmen.map((r) => <path d={r.pfad} class:list={['stufensymbol__rahmen', { 'stufensymbol__rahmen--an': r.betont }]} />)}
+  <circle cx="32" cy="32" r="4" class="stufensymbol__punkt"></circle>
 </svg>
 
 <style>
@@ -36,23 +35,17 @@ const ringe = Array.from({ length: gesamt }, (_, index) => ({
     overflow: visible;
   }
 
-  .stufensymbol__bogen {
+  .stufensymbol__rahmen {
     fill: none;
-    stroke: var(--farbe-deko);
+    stroke: var(--farbe-linie);
     stroke-width: 3;
-    stroke-linecap: round;
   }
 
-  .stufensymbol__bogen--an {
-    stroke: var(--farbe-link);
-  }
-
-  /* Der äußere betonte Ring etwas heller, damit die Stufen ruhig ineinander übergehen */
-  .stufensymbol__bogen--an:nth-child(n + 5) {
-    stroke: var(--farbe-bogen-1);
+  .stufensymbol__rahmen--an {
+    stroke: var(--farbe-sucher);
   }
 
   .stufensymbol__punkt {
-    fill: var(--farbe-punkt);
+    fill: var(--signal-400);
   }
 </style>
