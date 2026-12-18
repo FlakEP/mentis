@@ -20,12 +20,15 @@ Astro (statisch), TypeScript, eigenes CSS mit Design-Tokens, Content Collections
 - Platzhalter `[[PLATZHALTER: …]]` bleiben stehen, bis die Inhaber echte Werte liefern. Erfinde niemals Preise, Zahlen, Telefonnummern, Qualifikationen, Bewertungen oder Testimonials.
 
 ## Rechtliche und fachliche Leitplanken (nicht verhandelbar)
-- **Kein Tracking:** keine Cookies, kein Analytics, keine externen Schriften, Skripte, Karten oder Videos. Alles wird lokal ausgeliefert. Einzige Ausnahme ist der Formular-Endpunkt.
+- **Kein Tracking:** keine Cookies, kein Analytics, keine externen Schriften, Skripte, Karten oder Videos. Alles wird lokal ausgeliefert. Ausnahmen sind der Formular-Endpunkt und der eigene Buchungsdienst (`BUCHUNG_API` in `src/config/buchung.ts`).
 - **Selbsttests speichern nichts:** kein localStorage, keine Übertragung, keine Events. Ergebnisse ohne Punktwert, ohne Diagnose-Sprache, immer mit dem Hinweis „nicht validiert, keine Diagnose“.
 - **Kein Doktortitel** vor den Namen (die Promotionen laufen noch). Verwende „Psychotherapeut“ und andere geschützte Bezeichnungen nur, wenn sie in `inhalte/` stehen.
 - **Werberecht (HWG, Berufsordnung):** sachlich bleiben. Keine Heilsversprechen, keine Angstappelle, keine Superlative („beste“, „garantiert“), keine Erfolgsquoten.
 - **Selbstzahler-Hinweis** und Kontaktmöglichkeit sind auf jeder Seite sichtbar (siehe Spezifikation, Abschnitt 5).
 - Der **Krisenhinweis** erscheint auf der Seite zur klinischen Diagnostik und unter jedem Ergebnis eines klinischen Tests.
+
+## Buchungsdienst
+Liegt in `buchungsdienst/` (eigenes `package.json`, Tests mit `npm run check` dort). Läuft auf einem eigenen EU-Server mit Radicale, nicht bei statichost.eu. Einrichtung: `buchungsdienst/ANLEITUNG.md`. Keine Namen, Kontaktdaten oder Inhalte in Protokolle.
 
 ## Code-Konventionen
 - Kommentare auf **Deutsch**. Jede Datei beginnt mit 1–3 Zeilen: Was macht sie, wo wird sie benutzt?
@@ -36,6 +39,6 @@ Astro (statisch), TypeScript, eigenes CSS mit Design-Tokens, Content Collections
 
 ## Arbeitsweise
 - Arbeite in den Phasen aus `SPEZIFIKATION.md` (Abschnitt 12). Plane eine Phase, setze sie um und prüfe sie (`npm run build` und `npm run check` müssen fehlerfrei laufen). Danach kurz zusammenfassen und committen.
-- Vor jeder Zusammenfassung prüfst du, ob in `dist/` externe URLs auftauchen. Erlaubt sind nur eigene Links, `mailto:` und der Formular-Endpunkt.
+- Vor jeder Zusammenfassung prüfst du, ob in `dist/` externe URLs auftauchen. Erlaubt sind nur eigene Links, `mailto:`, der Formular-Endpunkt und der eigene Buchungsdienst.
 - Wenn eine Entscheidung den Inhabern zusteht (Formulardienst, Texte, rechtliche Angaben), frag nach, statt zu raten.
 - Commit-Nachrichten auf Deutsch, kurz und beschreibend.

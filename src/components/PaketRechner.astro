@@ -3,7 +3,7 @@
 // Frage nach Vorbefunden, Bausteine (fest, empfohlen, zuwählbar) und der live berechnete Paketpreis.
 // Inhalte aus inhalte/pakete.yaml und ui.yaml; die Bedienung steuert src/scripts/paketrechner.ts.
 // Nichts wird gespeichert oder übertragen. Ohne JavaScript bleibt eine lesbare Liste mit allen Einzelpreisen.
-import { ANKER, kontaktUrl, type Sprache } from '../config/site';
+import { ANKER, buchungUrl, type Sprache } from '../config/site';
 import { holePakete, uebersetzer } from '../lib/inhalte';
 import { alsZahl, formatiereBetrag, paketpreis, rechnungVon, START_AUSWAHL, type ErstgespraechArt } from '../lib/paket';
 import type { Paket } from '../lib/schemas';
@@ -179,8 +179,9 @@ const ersterPreis = erstgespraech.arten[START_AUSWAHL.erstgespraech].preis;
           <Icon name="kalender" groesse={20} />
           <span><Text text={dauer} /></span>
         </p>
-        <a class="button button--primaer summe__knopf" href={kontaktUrl(sprache, paket.bereich)}>
-          {t('buttons.termin_anfragen')}
+        {/* Das Skript hängt die gewählte Gesprächsart an (?art=…), damit die Buchungsseite sie übernimmt */}
+        <a class="button button--primaer summe__knopf" href={buchungUrl(sprache)} data-buchen>
+          {t('buttons.erstgespraech_buchen')}
         </a>
         <p class="summe__mitbringen"><Text text={paket.mitbringen[sprache]} /></p>
         <p class="summe__lokal" hidden data-nur-mit-js>{t('paket.lokal')}</p>

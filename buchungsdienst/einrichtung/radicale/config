@@ -1,0 +1,23 @@
+# Einstellungen für Radicale (Kalenderserver) im Container. Benutzt von docker-compose.yml.
+# Anmeldung über die Datei „benutzer“ (bcrypt-Passwörter, siehe ANLEITUNG.md), Rechte in „rights“.
+[server]
+hosts = 0.0.0.0:5232
+
+[auth]
+type = htpasswd
+htpasswd_filename = /config/benutzer
+htpasswd_encryption = bcrypt
+# Bremst Passwort-Rateversuche
+delay = 2
+
+[rights]
+type = from_file
+file = /config/rights
+
+[storage]
+filesystem_folder = /data/collections
+
+[logging]
+# Keine Inhalte protokollieren
+level = warning
+mask_passwords = True

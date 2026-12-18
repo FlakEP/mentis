@@ -1,0 +1,547 @@
+---
+// Vorlage „Erstgespräch buchen“: Gesprächsart (online / vor Ort) → freier Termin → Angaben → zahlungspflichtig buchen.
+// Texte aus inhalte/seiten/<sprache>/buchung.md, Preise aus inhalte/pakete.yaml. Bedienung: src/scripts/buchung.ts.
+// Ohne eingetragenen Buchungsdienst (src/config/buchung.ts) oder ohne JavaScript erscheint der Weg zum Kontaktformular.
+import { BUCHUNG_API } from '../../config/buchung';
+import { kontaktUrl, seitenUrl, type Sprache } from '../../config/site';
+import Basis from '../../layouts/Basis.astro';
+import { holeBuchungsseite, holeKontaktdaten, holePakete, uebersetzer } from '../../lib/inhalte';
+import type { ErstgespraechArt } from '../../lib/paket';
+import Betrag from '../Betrag.astro';
+import SeitenKopf from '../SeitenKopf.astro';
+import Terminwahl from '../Terminwahl.astro';
+import Text from '../Text.astro';
+
+interface Props {
+  sprache: Sprache;
+}
+
+const { sprache } = Astro.props;
+const t = await uebersetzer(sprache);
+const d = (await holeBuchungsseite(sprache)).data;
+const { erstgespraech } = await holePakete();
+const kontakt = await holeKontaktdaten(sprache);
+const arten: ErstgespraechArt[] = ['online', 'vor_ort'];
+
+// „demo“ nur beim lokalen Ansehen; im Build zählt es wie „kein Dienst eingetragen“
+const api = BUCHUNG_API === 'demo' && !import.meta.env.DEV ? '' : BUCHUNG_API.trim();
+const aktiv = api !== '';
+const [einwilligungVor, einwilligungNach] = d.angaben.einwilligung.split('{datenschutz_link}');
+
+// Texte, die das Skript beim Bedienen einsetzt
+const texte = {
+  laedt: d.termin.laedt,
+  keine: d.termin.keine,
+  fehlerZeiten: d.termin.fehler,
+  woche: d.termin.woche,
+  uhr: d.termin.uhr,
+  bitteWaehlen: d.termin.bitte_waehlen,
+  nochOffen: d.zusammenfassung.noch_offen,
+  sendet: d.sendet,
+  absenden: d.absenden,
+  vergeben: d.vergeben,
+  fehler: d.fehler.replace('{email}', kontakt.email),
+  erfolg: d.erfolg.text,
+  fehlerName: d.angaben.fehler_name,
+  fehlerEmail: d.angaben.fehler_email,
+  fehlerEinwilligung: d.angaben.fehler_einwilligung,
+};
+const preise = Object.fromEntries(arten.map((art) => [art, erstgespraech.arten[art].preis]));
+---
+
+<Basis sprache={sprache} seite="buchung" titel={d.seitentitel} beschreibung={d.beschreibung} noindex={d.noindex}>
+  <SeitenKopf ueberschrift={d.einstieg.ueberschrift} unterzeile={d.einstieg.unterzeile} />
+
+  <section class="abschnitt">
+    <div class="inhalt">
+      {/* Ersatz: ohne Buchungsdienst immer, sonst nur ohne JavaScript */}
+      <div class="buchung__ersatz" hidden={aktiv} data-ersatz>
+        <p><Text text={d.ersatz} /></p>
+        <a class="button button--primaer" href={kontaktUrl(sprache, 'adhs')}>{t('buttons.termin_anfragen')}</a>
+      </div>
+
+      {
+        aktiv && (
+          <form
+            class="buchung"
+            novalidate
+            hidden
+            data-buchung
+            data-api={api}
+            data-sprache={sprache}
+            data-texte={JSON.stringify(texte)}
+            data-preise={JSON.stringify(preise)}
+          >
+            <div class="buchung__schritte">
+              {/* 1. Gesprächsart */}
+              <fieldset class="schritt">
+                <legend class="schritt__titel">
+                  <span class="schritt__nummer" aria-hidden="true">1</span>
+                  <Text text={d.schritte.art} />
+                </legend>
+                <div class="arten">
+                  {arten.map((art, i) => (
+                    <label class="art">
+                      <input type="radio" name="art" value={art} checked={i === 0} data-art />
+                      <span class="art__titel">
+                        <Text text={erstgespraech.arten[art].titel[sprache]} />
+                      </span>
+                      <span class="art__text">
+                        <Text text={erstgespraech.arten[art].text[sprache]} />
+                      </span>
+                      <span class="art__preis">
+                        <Betrag sprache={sprache} preis={erstgespraech.arten[art].preis} />
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              {/* 2. Termin */}
+              <fieldset class="schritt" aria-describedby="buchung-dauer">
+                <legend class="schritt__titel">
+                  <span class="schritt__nummer" aria-hidden="true">2</span>
+                  <Text text={d.schritte.termin} />
+                </legend>
+                <p class="schritt__leise" id="buchung-dauer">
+                  <Text text={d.termin.dauer} />
+                </p>
+                <Terminwahl vorige={d.termin.vorige_woche} naechste={d.termin.naechste_woche} />
+                <p class="feld__fehler" id="buchung-termin-fehler" hidden data-fehler-termin />
+              </fieldset>
+
+              {/* 3. Angaben */}
+              <fieldset class="schritt">
+                <legend class="schritt__titel">
+                  <span class="schritt__nummer" aria-hidden="true">3</span>
+                  <Text text={d.schritte.angaben} />
+                </legend>
+                <div class="felder">
+                  <div class="feld">
+                    <label for="buchung-name">{d.angaben.name}</label>
+                    <input
+                      id="buchung-name"
+                      name="name"
+                      autocomplete="name"
+                      required
+                      aria-describedby="buchung-name-fehler"
+                    />
+                    <p class="feld__fehler" id="buchung-name-fehler" hidden />
+                  </div>
+                  <div class="feld">
+                    <label for="buchung-email">{d.angaben.email}</label>
+                    <input
+                      id="buchung-email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      required
+                      aria-describedby="buchung-email-fehler"
+                    />
+                    <p class="feld__fehler" id="buchung-email-fehler" hidden />
+                  </div>
+                  <div class="feld">
+                    <label for="buchung-telefon">{d.angaben.telefon}</label>
+                    <input id="buchung-telefon" name="telefon" type="tel" autocomplete="tel" />
+                  </div>
+                  <div class="feld feld--breit">
+                    <label for="buchung-nachricht">{d.angaben.nachricht}</label>
+                    <p class="feld__hinweis" id="buchung-nachricht-hinweis">
+                      <Text text={d.angaben.nachricht_hinweis} />
+                    </p>
+                    <textarea
+                      id="buchung-nachricht"
+                      name="nachricht"
+                      rows="4"
+                      maxlength="1000"
+                      aria-describedby="buchung-nachricht-hinweis"
+                    />
+                  </div>
+                  <div class="feld feld--breit feld--auswahl">
+                    <input
+                      id="buchung-einwilligung"
+                      name="einwilligung"
+                      type="checkbox"
+                      required
+                      aria-describedby="buchung-einwilligung-fehler"
+                    />
+                    <label for="buchung-einwilligung">
+                      {einwilligungVor}
+                      <a href={seitenUrl('datenschutz', sprache)}>{d.angaben.datenschutz_linktext}</a>
+                      {einwilligungNach}
+                    </label>
+                    <p class="feld__fehler" id="buchung-einwilligung-fehler" hidden />
+                  </div>
+                  {/* Fangfeld gegen Spam-Programme: Menschen sehen es nicht */}
+                  <div class="buchung__falle" aria-hidden="true">
+                    <label for="buchung-website">Website</label>
+                    <input id="buchung-website" name="website" tabindex="-1" autocomplete="off" />
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+
+            {/* Zusammenfassung mit Bedingungen und Buchen-Knopf */}
+            <aside class="uebersicht" aria-labelledby="buchung-uebersicht-titel">
+              <h2 class="uebersicht__titel" id="buchung-uebersicht-titel">
+                {d.zusammenfassung.ueberschrift}
+              </h2>
+              <dl class="uebersicht__liste">
+                <div>
+                  <dt>{d.zusammenfassung.art}</dt>
+                  <dd data-zf-art>
+                    <Text text={erstgespraech.arten.online.titel[sprache]} />
+                  </dd>
+                </div>
+                <div>
+                  <dt>{d.zusammenfassung.termin}</dt>
+                  <dd data-zf-termin>{d.zusammenfassung.noch_offen}</dd>
+                </div>
+                <div>
+                  <dt>{d.zusammenfassung.preis}</dt>
+                  <dd class="uebersicht__preis" data-zf-preis>
+                    <Betrag sprache={sprache} preis={erstgespraech.arten.online.preis} />
+                  </dd>
+                </div>
+              </dl>
+              {/* Titel der Gesprächsarten für die Zusammenfassung */}
+              <template data-art-titel>
+                {arten.map((art) => (
+                  <span data-art-name={art}>{erstgespraech.arten[art].titel[sprache]}</span>
+                ))}
+              </template>
+              <h3 class="uebersicht__untertitel">{d.bedingungen.ueberschrift}</h3>
+              <ul class="uebersicht__punkte">
+                {d.bedingungen.punkte.map((punkt) => (
+                  <li>
+                    <Text text={punkt} />
+                  </li>
+                ))}
+              </ul>
+              <p class="uebersicht__leise">{t('selbstzahler.kurz')}</p>
+              <button type="submit" class="button button--primaer uebersicht__knopf" data-absenden>
+                {d.absenden}
+              </button>
+              <p class="feld__fehler" role="alert" data-fehler-senden />
+            </aside>
+          </form>
+        )
+      }
+
+      {/* Bestätigung nach dem Buchen */}
+      <div class="erfolg" hidden tabindex="-1" data-buchung-erfolg>
+        <h2>{d.erfolg.ueberschrift}</h2>
+        <p data-buchung-erfolg-text />
+      </div>
+    </div>
+  </section>
+</Basis>
+
+<script>
+  import '../../scripts/buchung.ts';
+</script>
+
+<style>
+  .buchung {
+    display: grid;
+    gap: var(--raum-2xl) var(--raum-3xl);
+  }
+
+  @media (min-width: 62em) {
+    .buchung {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      align-items: start;
+    }
+  }
+
+  .buchung[hidden],
+  .buchung__ersatz[hidden],
+  .erfolg[hidden] {
+    display: none;
+  }
+
+  .buchung__schritte {
+    display: grid;
+    gap: var(--raum-2xl);
+    min-width: 0;
+  }
+
+  .buchung__ersatz,
+  .erfolg {
+    display: grid;
+    justify-items: start;
+    gap: var(--raum-m);
+    max-width: var(--textbreite);
+  }
+
+  .erfolg {
+    padding: var(--raum-xl);
+    background: var(--farbe-flaeche);
+    border-top: 4px solid var(--farbe-titel);
+  }
+
+  /* Schritte */
+  .schritt {
+    display: grid;
+    gap: var(--raum-m);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .schritt__titel {
+    display: flex;
+    align-items: baseline;
+    gap: var(--raum-s);
+    margin-bottom: var(--raum-s);
+    padding: 0;
+    font-family: var(--schrift-titel);
+    font-weight: var(--titel-staerke);
+    font-stretch: var(--titel-breite);
+    font-size: var(--text-h3);
+    line-height: var(--zeilenhoehe-titel);
+    color: var(--farbe-titel);
+  }
+
+  /* Die Ziffer zeigt die Reihenfolge der drei Schritte */
+  .schritt__nummer {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    font-size: 1rem;
+    font-stretch: normal;
+    color: var(--farbe-titel);
+    background: var(--farbe-punkt);
+  }
+
+  .schritt__leise {
+    color: var(--farbe-text-leise);
+  }
+
+  /* Gesprächsart */
+  .arten {
+    display: grid;
+    gap: var(--raum-s);
+  }
+
+  @media (min-width: 36em) {
+    .arten {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .art {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--raum-3xs) var(--raum-s);
+    align-items: baseline;
+    padding: var(--raum-m);
+    background: var(--farbe-flaeche);
+    border: var(--linie-duenn) solid var(--farbe-feldrand);
+    cursor: pointer;
+  }
+
+  .art:has(:checked) {
+    border-color: var(--farbe-titel);
+    box-shadow: inset 0 0 0 1px var(--farbe-titel);
+  }
+
+  .art input {
+    grid-row: span 3;
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--farbe-titel);
+  }
+
+  .art__titel {
+    font-weight: 700;
+  }
+
+  .art__text {
+    color: var(--farbe-text-leise);
+    font-size: var(--text-klein);
+  }
+
+  .art__preis {
+    margin-top: var(--raum-2xs);
+    font-family: var(--schrift-titel);
+    font-weight: 700;
+    font-size: var(--text-gross);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  /* Formularfelder (wie im Kontaktformular) */
+  .felder {
+    display: grid;
+    gap: var(--raum-m);
+  }
+
+  @media (min-width: 40em) {
+    .felder {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--raum-m) var(--raum-l);
+    }
+
+    .feld--breit {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .feld {
+    display: grid;
+    align-content: start;
+    gap: var(--raum-2xs);
+  }
+
+  .feld label {
+    font-weight: 600;
+  }
+
+  .feld input:not([type='checkbox']),
+  .feld textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.65rem 0.9rem;
+    color: var(--farbe-text);
+    background: var(--farbe-hintergrund);
+    border: 1.5px solid var(--farbe-feldrand);
+    border-radius: var(--radius-klein);
+    line-height: 1.4;
+  }
+
+  .feld textarea {
+    min-height: 7rem;
+    resize: vertical;
+  }
+
+  .feld input:hover,
+  .feld textarea:hover {
+    border-color: var(--farbe-text);
+  }
+
+  .feld [aria-invalid='true'] {
+    border-color: var(--farbe-titel);
+    box-shadow: inset 3px 0 0 var(--farbe-titel);
+  }
+
+  .feld__hinweis {
+    font-size: var(--text-klein);
+    color: var(--farbe-text-leise);
+  }
+
+  .feld__fehler {
+    font-size: var(--text-klein);
+    font-weight: 700;
+    color: var(--farbe-text);
+  }
+
+  .feld__fehler:empty {
+    display: none;
+  }
+
+  .feld--auswahl {
+    grid-template-columns: auto 1fr;
+    column-gap: var(--raum-s);
+    align-items: start;
+  }
+
+  .feld--auswahl input {
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-top: 0.15rem;
+    accent-color: var(--farbe-titel);
+    cursor: pointer;
+  }
+
+  .feld--auswahl label {
+    font-weight: 400;
+    color: var(--farbe-text-leise);
+  }
+
+  .feld--auswahl .feld__fehler {
+    grid-column: 2;
+  }
+
+  .buchung__falle {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* Zusammenfassung */
+  .uebersicht {
+    display: grid;
+    gap: var(--raum-s);
+    padding: var(--raum-xl);
+    background: var(--farbe-flaeche);
+    border-top: 4px solid var(--farbe-titel);
+  }
+
+  @media (min-width: 62em) {
+    .uebersicht {
+      position: sticky;
+      top: calc(var(--header-hoehe) + var(--raum-l));
+    }
+  }
+
+  .uebersicht__titel {
+    font-size: var(--text-h3);
+  }
+
+  .uebersicht__liste {
+    display: grid;
+    margin: 0;
+  }
+
+  .uebersicht__liste > div {
+    display: grid;
+    gap: var(--raum-3xs);
+    padding-block: var(--raum-xs);
+    border-bottom: var(--linie-duenn) solid var(--farbe-linie);
+  }
+
+  .uebersicht__liste dt {
+    font-size: var(--text-klein);
+    color: var(--farbe-text-leise);
+  }
+
+  .uebersicht__liste dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .uebersicht__preis {
+    font-family: var(--schrift-titel);
+    font-size: var(--text-h3);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .uebersicht__untertitel {
+    margin-top: var(--raum-s);
+    font-size: var(--text-basis);
+    font-family: var(--schrift-sans);
+    font-stretch: normal;
+  }
+
+  .uebersicht__punkte {
+    display: grid;
+    gap: var(--raum-2xs);
+    padding-left: 1.1em;
+    font-size: var(--text-klein);
+  }
+
+  .uebersicht__leise {
+    font-size: var(--text-klein);
+    color: var(--farbe-text-leise);
+  }
+
+  .uebersicht__knopf {
+    justify-self: stretch;
+    margin-top: var(--raum-s);
+  }
+</style>

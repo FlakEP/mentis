@@ -1,4 +1,5 @@
 // Tests für die Rechenregeln des Paketrechners (src/lib/paket.ts). Aufruf über „npm run check“.
+// Der Test-Platzhalter ist zusammengesetzt, damit „npm run platzhalter“ ihn nicht als offen meldet.
 import { describe, expect, it } from 'vitest';
 import { alsZahl, bausteinZustaende, formatiereBetrag, paketpreis, START_AUSWAHL, type PaketRechnung } from './paket';
 
@@ -49,7 +50,7 @@ describe('Paketrechner', () => {
   it('zeigt keine Summe, solange ein Platzhalter offen ist', () => {
     const offen = {
       ...PAKET,
-      erstgespraech: { online: '[[PLATZHALTER: Preis]]', vor_ort: '100' },
+      erstgespraech: { online: '[[' + 'PLATZHALTER: Preis]]', vor_ort: '100' },
     };
     expect(paketpreis(offen, START_AUSWAHL)).toBeNull();
     expect(paketpreis(offen, { ...START_AUSWAHL, erstgespraech: 'vor_ort' })).toBe(600);

@@ -5,6 +5,8 @@ import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { parse as parseYaml } from 'yaml';
 import {
+  buchungsseiteSchema,
+  terminseiteSchema,
   kontaktSchema,
   leistungsseiteSchema,
   paketeSchema,
@@ -43,6 +45,16 @@ const leistungsseiten = defineCollection({
   schema: leistungsseiteSchema,
 });
 
+const buchung = defineCollection({
+  loader: glob({ pattern: '*/buchung.md', base: SEITEN }),
+  schema: buchungsseiteSchema,
+});
+
+const termin = defineCollection({
+  loader: glob({ pattern: '*/termin.md', base: SEITEN }),
+  schema: terminseiteSchema,
+});
+
 const ueberUns = defineCollection({
   loader: glob({ pattern: '*/ueber-uns.md', base: SEITEN }),
   schema: ueberUnsSchema,
@@ -64,4 +76,4 @@ const selbsttests = defineCollection({
   schema: selbsttestSchema,
 });
 
-export const collections = { ui, pakete, startseite, leistungsseiten, ueberUns, kontakt, rechtstexte, selbsttests };
+export const collections = { ui, pakete, buchung, termin, startseite, leistungsseiten, ueberUns, kontakt, rechtstexte, selbsttests };

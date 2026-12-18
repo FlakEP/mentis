@@ -1,0 +1,34 @@
+# Startet auf dem Server drei Container: Caddy (HTTPS), den Buchungsdienst und Radicale (Kalender).
+# Aufruf auf dem Server im Ordner einrichtung/: docker compose up -d --build  (siehe ANLEITUNG.md)
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-daten:/data
+    env_file: .env
+
+  dienst:
+    build: ..
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      RADICALE_ADRESSE: http://radicale:5232
+      DATEN_ORDNER: /daten
+    volumes:
+      - dienst-daten:/daten
+    depends_on: [radicale]
+
+  radicale:
+    image: tomsquest/docker-radicale:3.9.3.1
+    restart: unless-stopped
+    volumes:
+      - ./radicale:/config:ro
+      - radicale-daten:/data
+
+volumes:
+  caddy-daten:
+  dienst-daten:
+  radicale-daten:

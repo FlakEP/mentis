@@ -109,6 +109,64 @@ export const kontaktSchema = z.strictObject({
   }),
 });
 
+export const buchungsseiteSchema = z.strictObject({
+  ...seitenBasis,
+  einstieg: seitenkopf,
+  schritte: z.strictObject({ art: text, termin: text, angaben: text }),
+  termin: z.strictObject({
+    dauer: text,
+    vorige_woche: text,
+    naechste_woche: text,
+    woche: text,
+    laedt: text,
+    keine: text,
+    fehler: text,
+    bitte_waehlen: text,
+    uhr: text,
+  }),
+  angaben: z.strictObject({
+    name: text,
+    email: text,
+    telefon: text,
+    nachricht: text,
+    nachricht_hinweis: text,
+    einwilligung: text,
+    datenschutz_linktext: text,
+    fehler_name: text,
+    fehler_email: text,
+    fehler_einwilligung: text,
+  }),
+  bedingungen: z.strictObject({ ueberschrift: text, punkte: z.array(text).min(1) }),
+  zusammenfassung: z.strictObject({ ueberschrift: text, art: text, termin: text, preis: text, noch_offen: text }),
+  absenden: text,
+  sendet: text,
+  erfolg: z.strictObject({ ueberschrift: text, text }),
+  vergeben: text,
+  fehler: text,
+  ersatz: text,
+});
+
+export const terminseiteSchema = z.strictObject({
+  ...seitenBasis,
+  einstieg: seitenkopf,
+  laedt: text,
+  unbekannt: text,
+  art: z.strictObject({ online: text, vor_ort: text }),
+  status: z.strictObject({ vorlaeufig: text, bestaetigt: text }),
+  bestaetigen: text,
+  bestaetigt_text: text,
+  absagen: text,
+  absagen_frage: text,
+  absagen_ja: text,
+  abgesagt_text: text,
+  verschieben: text,
+  verschieben_knopf: text,
+  verschoben_text: text,
+  zu_spaet: text,
+  fehler: text,
+  neu_buchen: text,
+});
+
 export const rechtstextSchema = z.strictObject({
   ...seitenBasis,
   stand: text.optional(),
@@ -141,6 +199,7 @@ export const uiSchema = z.strictObject({
   }),
   buttons: z.strictObject({
     termin_anfragen: zweisprachig,
+    erstgespraech_buchen: zweisprachig,
     selbsttest_starten: zweisprachig,
     mehr_erfahren: zweisprachig,
     weiter: zweisprachig,
