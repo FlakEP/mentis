@@ -58,6 +58,13 @@ export async function holePreise(sprache: Sprache) {
   );
 }
 
+/** Die Diagnostikpakete aus inhalte/pakete.yaml. */
+export async function holePakete() {
+  const eintrag = await getEntry('pakete', 'pakete');
+  if (!eintrag) throw new Error('inhalte/pakete.yaml konnte nicht geladen werden.');
+  return eintrag.data;
+}
+
 /** Kontaktdaten (E-Mail, Ort …) aus der Kontaktseite, z. B. für den Footer. */
 export async function holeKontaktdaten(sprache: Sprache) {
   return (await holeKontaktseite(sprache)).data.kontaktdaten;

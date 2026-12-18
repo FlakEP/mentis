@@ -151,6 +151,19 @@ export const uiSchema = z.strictObject({
   }),
   selbstzahler: z.strictObject({ kurz: zweisprachig, lang: zweisprachig }),
   preise: z.strictObject({ ueberschrift: zweisprachig, ab: zweisprachig, hinweis: zweisprachig }),
+  paket: z.strictObject({
+    ueberschrift: zweisprachig,
+    erstgespraech_frage: zweisprachig,
+    enthalten: zweisprachig,
+    empfohlen: zweisprachig,
+    zusaetzlich: zweisprachig,
+    entfaellt: zweisprachig,
+    gesamt: zweisprachig,
+    gesamt_offen: zweisprachig,
+    inklusive_erstgespraech: zweisprachig,
+    nur_erstgespraech: zweisprachig,
+    lokal: zweisprachig,
+  }),
   selbsttest: z.strictObject({
     ueberschrift: zweisprachig,
     auswahl_frage: zweisprachig,
@@ -244,3 +257,45 @@ export const selbsttestSchema = z.strictObject({
 });
 
 export type Selbsttest = z.infer<typeof selbsttestSchema>;
+
+/* ---------- Diagnostikpakete (inhalte/pakete.yaml) ---------- */
+
+const baustein = z.strictObject({
+  id: text,
+  /** fest = immer enthalten, empfohlen = enthalten außer bei passendem Vorbefund, optional = zuwählbar */
+  art: z.enum(['fest', 'empfohlen', 'optional']),
+  /** Nur bei „empfohlen“: Name des Vorbefunds (Abschnitt „vorbefunde“), bei dem der Baustein entfällt */
+  entfaellt_bei: text.optional(),
+  titel: zweisprachig,
+  text: zweisprachig,
+  preis,
+});
+
+const erstgespraechArt = z.strictObject({ titel: zweisprachig, text: zweisprachig, preis });
+
+export const paketeSchema = z.strictObject({
+  erstgespraech: z.strictObject({
+    titel: zweisprachig,
+    text: zweisprachig,
+    arten: z.strictObject({ online: erstgespraechArt, vor_ort: erstgespraechArt }),
+  }),
+  vorbefunde: z.record(
+    z.string(),
+    z.strictObject({ frage: zweisprachig, ja: zweisprachig, nein: zweisprachig, hinweis_ja: zweisprachig }),
+  ),
+  pakete: z
+    .array(
+      z.strictObject({
+        id: text,
+        bereich,
+        titel: zweisprachig,
+        text: zweisprachig,
+        bausteine: z.array(baustein).min(1),
+        mitbringen: zweisprachig,
+      }),
+    )
+    .min(1),
+});
+
+export type Pakete = z.infer<typeof paketeSchema>;
+export type Paket = Pakete['pakete'][number];

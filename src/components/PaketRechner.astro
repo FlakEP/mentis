@@ -1,0 +1,517 @@
+---
+// Abschnitt „Kosten“ (Anker #kosten) einer Leistungsseite mit Diagnostikpaket: Erstgespräch online oder vor Ort,
+// Frage nach Vorbefunden, Bausteine (fest, empfohlen, zuwählbar) und der live berechnete Paketpreis.
+// Inhalte aus inhalte/pakete.yaml und ui.yaml; die Bedienung steuert src/scripts/paketrechner.ts.
+// Nichts wird gespeichert oder übertragen. Ohne JavaScript bleibt eine lesbare Liste mit allen Einzelpreisen.
+import { ANKER, kontaktUrl, type Sprache } from '../config/site';
+import { holePakete, uebersetzer } from '../lib/inhalte';
+import { alsZahl, formatiereBetrag, paketpreis, rechnungVon, START_AUSWAHL, type ErstgespraechArt } from '../lib/paket';
+import type { Paket } from '../lib/schemas';
+import Betrag from './Betrag.astro';
+import Icon from './Icon.astro';
+import Text from './Text.astro';
+
+interface Props {
+  sprache: Sprache;
+  paket: Paket;
+  dauer: string;
+}
+
+const { sprache, paket, dauer } = Astro.props;
+const t = await uebersetzer(sprache);
+const daten = await holePakete();
+const rechnung = rechnungVon(daten, paket);
+const { erstgespraech } = daten;
+const arten: ErstgespraechArt[] = ['online', 'vor_ort'];
+
+// Vorbefunde, nach denen bei diesem Paket gefragt wird (nur die, auf die ein Baustein verweist)
+const vorbefundIds = [...new Set(paket.bausteine.flatMap((b) => (b.entfaellt_bei ? [b.entfaellt_bei] : [])))];
+
+const startpreis = paketpreis(rechnung, START_AUSWAHL);
+const p = `paket-${paket.id}`;
+const ersterPreis = erstgespraech.arten[START_AUSWAHL.erstgespraech].preis;
+---
+
+<section
+  class="abschnitt abschnitt--flaeche paket"
+  id={ANKER.kosten}
+  aria-labelledby="kosten-titel"
+  data-paketrechner
+  data-sprache={sprache}
+  data-rechnung={JSON.stringify(rechnung)}
+>
+  <div class="inhalt paket__raster">
+    <div class="paket__haupt">
+      <h2 id="kosten-titel">{t('preise.ueberschrift')}</h2>
+      <h3 class="paket__titel"><Text text={paket.titel[sprache]} /></h3>
+      <p class="paket__einleitung"><Text text={paket.text[sprache]} /></p>
+
+      {/* 1. Erstgespräch */}
+      <fieldset class="paket__gruppe">
+        <legend class="paket__frage">{t('paket.erstgespraech_frage')}</legend>
+        <div class="paket__arten">
+          {
+            arten.map((art) => (
+              <label class="paket__art">
+                <input
+                  type="radio"
+                  name={`${p}-erstgespraech`}
+                  value={art}
+                  checked={art === START_AUSWAHL.erstgespraech}
+                  data-erstgespraech
+                />
+                <span class="paket__art-titel">
+                  <Text text={erstgespraech.arten[art].titel[sprache]} />
+                </span>
+                <span class="paket__art-text">
+                  <Text text={erstgespraech.arten[art].text[sprache]} />
+                </span>
+                <span class="paket__art-preis">
+                  <Betrag sprache={sprache} preis={erstgespraech.arten[art].preis} />
+                </span>
+              </label>
+            ))
+          }
+        </div>
+        <p class="paket__erklaerung">
+          <Text text={erstgespraech.text[sprache]} />
+        </p>
+      </fieldset>
+
+      {/* 2. Vorbefunde (nur mit JavaScript sinnvoll, daher zunächst versteckt) */}
+      {
+        vorbefundIds.map((id) => {
+          const vorbefund = daten.vorbefunde[id];
+          if (!vorbefund) return null;
+          return (
+            <fieldset class="paket__gruppe" hidden data-nur-mit-js>
+              <legend class="paket__frage">
+                <Text text={vorbefund.frage[sprache]} />
+              </legend>
+              <div class="paket__janein">
+                <label class="paket__wahl">
+                  <input type="radio" name={`${p}-vorbefund-${id}`} value="ja" data-vorbefund={id} />
+                  <span>
+                    <Text text={vorbefund.ja[sprache]} />
+                  </span>
+                </label>
+                <label class="paket__wahl">
+                  <input type="radio" name={`${p}-vorbefund-${id}`} value="nein" checked data-vorbefund={id} />
+                  <span>
+                    <Text text={vorbefund.nein[sprache]} />
+                  </span>
+                </label>
+              </div>
+              <p class="paket__vorbefund-hinweis" hidden data-vorbefund-hinweis={id}>
+                <Text text={vorbefund.hinweis_ja[sprache]} />
+              </p>
+            </fieldset>
+          );
+        })
+      }
+
+      {/* 3. Bausteine */}
+      <ul class="paket__bausteine" role="list">
+        {
+          paket.bausteine.map((b) => {
+            const startEnthalten = b.art !== 'optional';
+            return (
+              <li class="baustein" data-baustein={b.id} data-art={b.art} data-enthalten={String(startEnthalten)}>
+                <label class="baustein__zeile">
+                  {/* Kästchen nur bei wählbaren Bausteinen sichtbar; sonst ein Haken */}
+                  <span class="baustein__marke">
+                    <span class="baustein__haken" data-haken>
+                      <Icon name="haken" groesse={18} />
+                    </span>
+                    <input type="checkbox" value={b.id} hidden data-zusatz disabled={b.art !== 'optional'} />
+                  </span>
+                  <span class="baustein__text">
+                    <span class="baustein__titel">
+                      <Text text={b.titel[sprache]} />
+                    </span>
+                    <span class="baustein__beschreibung">
+                      <Text text={b.text[sprache]} />
+                    </span>
+                    <span class="baustein__status" data-status>
+                      {b.art === 'fest' ? t('paket.enthalten') : b.art === 'empfohlen' ? t('paket.empfohlen') : t('paket.zusaetzlich')}
+                    </span>
+                  </span>
+                  <span class="baustein__preis">
+                    <Betrag sprache={sprache} preis={b.preis} />
+                  </span>
+                </label>
+              </li>
+            );
+          })
+        }
+      </ul>
+      {/* Texte für die Statuszeile, die das Skript einsetzt */}
+      <template data-texte>
+        <span data-text="enthalten">{t('paket.enthalten')}</span>
+        <span data-text="empfohlen">{t('paket.empfohlen')}</span>
+        <span data-text="zusaetzlich">{t('paket.zusaetzlich')}</span>
+        <span data-text="entfaellt">{t('paket.entfaellt')}</span>
+        <span data-text="gesamt_offen">{t('paket.gesamt_offen')}</span>
+      </template>
+    </div>
+
+    {/* Zusammenfassung mit Paketpreis */}
+    <aside class="paket__summe" aria-labelledby={`${p}-summe-titel`}>
+      <div class="summe">
+        <p class="summe__titel" id={`${p}-summe-titel`}>{t('paket.gesamt')}</p>
+        <p class="summe__betrag" aria-live="polite" aria-atomic="true" data-gesamt {...(startpreis === null ? { 'data-offen': '' } : {})}>
+          {startpreis === null ? t('paket.gesamt_offen') : formatiereBetrag(startpreis, sprache)}
+        </p>
+        <p class="summe__leise">{t('paket.inklusive_erstgespraech')}</p>
+        <p class="summe__zeile">
+          <span>{t('paket.nur_erstgespraech')}</span>
+          <span class="summe__erst" data-erst-preis>
+            {
+              alsZahl(ersterPreis) === null ? (
+                <Text text={ersterPreis} />
+              ) : (
+                formatiereBetrag(alsZahl(ersterPreis) ?? 0, sprache)
+              )
+            }
+          </span>
+        </p>
+        <p class="summe__dauer">
+          <Icon name="kalender" groesse={20} />
+          <span><Text text={dauer} /></span>
+        </p>
+        <a class="button button--primaer summe__knopf" href={kontaktUrl(sprache, paket.bereich)}>
+          {t('buttons.termin_anfragen')}
+        </a>
+        <p class="summe__mitbringen"><Text text={paket.mitbringen[sprache]} /></p>
+        <p class="summe__lokal" hidden data-nur-mit-js>{t('paket.lokal')}</p>
+      </div>
+      <div class="paket__kleingedruckt">
+        <p>{t('selbstzahler.lang')}</p>
+        <p class="paket__leise">{t('preise.hinweis')}</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+  import '../scripts/paketrechner.ts';
+</script>
+
+<style>
+  .paket__raster {
+    display: grid;
+    gap: var(--raum-2xl) var(--raum-3xl);
+  }
+
+  @media (min-width: 60em) {
+    .paket__raster {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: start;
+    }
+  }
+
+  .paket__haupt {
+    display: grid;
+    gap: var(--raum-l);
+    min-width: 0;
+  }
+
+  .paket__titel {
+    margin-top: var(--raum-s);
+  }
+
+  .paket__einleitung,
+  .paket__erklaerung {
+    max-width: var(--textbreite);
+    color: var(--farbe-text-leise);
+  }
+
+  .paket__gruppe {
+    display: grid;
+    gap: var(--raum-s);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .paket__frage {
+    margin-bottom: var(--raum-s);
+    padding: 0;
+    max-width: var(--textbreite);
+    font-weight: 700;
+  }
+
+  /* Erstgespräch: zwei Auswahlflächen nebeneinander */
+  .paket__arten {
+    display: grid;
+    gap: var(--raum-s);
+  }
+
+  @media (min-width: 36em) {
+    .paket__arten {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .paket__art {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--raum-3xs) var(--raum-s);
+    align-items: baseline;
+    padding: var(--raum-m);
+    background: var(--farbe-hintergrund);
+    border: var(--linie-duenn) solid var(--farbe-feldrand);
+    cursor: pointer;
+  }
+
+  /* Gewählte Fläche: dunkler, doppelt starker Rand (Gelb hätte auf Hell zu wenig Kontrast) */
+  .paket__art:has(:checked) {
+    border-color: var(--farbe-titel);
+    box-shadow: inset 0 0 0 1px var(--farbe-titel);
+  }
+
+  .paket__art input {
+    grid-row: span 3;
+    accent-color: var(--farbe-titel);
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .paket__art-titel {
+    font-weight: 700;
+  }
+
+  .paket__art-text {
+    color: var(--farbe-text-leise);
+    font-size: var(--text-klein);
+  }
+
+  .paket__art-preis {
+    margin-top: var(--raum-2xs);
+    font-family: var(--schrift-titel);
+    font-weight: 700;
+    font-size: var(--text-gross);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  /* Ja/Nein-Frage */
+  .paket__janein {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--raum-2xs) var(--raum-l);
+  }
+
+  .paket__wahl {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--raum-xs);
+    min-height: var(--beruehrziel);
+    cursor: pointer;
+  }
+
+  .paket__wahl input {
+    accent-color: var(--farbe-titel);
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .paket__vorbefund-hinweis {
+    max-width: var(--textbreite);
+    padding: var(--raum-s) var(--raum-m);
+    background: var(--farbe-flaeche-hinweis);
+    border-left: 3px solid var(--farbe-punkt);
+  }
+
+  /* Bausteine als Liste mit Preisspalte */
+  .paket__bausteine {
+    padding: 0;
+    list-style: none;
+    border-top: var(--linie-duenn) solid var(--farbe-linie);
+  }
+
+  .baustein {
+    border-bottom: var(--linie-duenn) solid var(--farbe-linie);
+    transition: opacity var(--dauer-mittel) var(--kurve-sanft);
+  }
+
+  .baustein__zeile {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+    gap: var(--raum-s);
+    align-items: start;
+    padding-block: var(--raum-m);
+  }
+
+  .baustein__marke {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.05rem;
+  }
+
+  .baustein__haken {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--farbe-auf-primaer);
+    background: var(--farbe-primaer);
+  }
+
+  .baustein__haken[hidden] {
+    display: none;
+  }
+
+  .baustein__marke input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--farbe-titel);
+    cursor: pointer;
+  }
+
+  .baustein__text {
+    display: grid;
+    gap: var(--raum-3xs);
+  }
+
+  .baustein__titel {
+    font-weight: 700;
+  }
+
+  .baustein__beschreibung {
+    color: var(--farbe-text-leise);
+    font-size: var(--text-klein);
+  }
+
+  .baustein__status {
+    font-size: var(--text-klein);
+    font-weight: 600;
+    color: var(--farbe-link);
+  }
+
+  .baustein[data-art='empfohlen'] .baustein__status::before {
+    content: '';
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-right: 0.45em;
+    vertical-align: 0.08em;
+    background: var(--farbe-punkt);
+    border-radius: 50%;
+  }
+
+  .baustein__preis {
+    font-variant-numeric: lining-nums tabular-nums;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  /* Nicht enthaltene Bausteine treten zurück; Preis durchgestrichen wäre missverständlich, daher nur leiser */
+  .baustein[data-enthalten='false'] .baustein__titel,
+  .baustein[data-enthalten='false'] .baustein__preis {
+    color: var(--farbe-text-leise);
+  }
+
+  .baustein[data-enthalten='false'] .baustein__haken {
+    display: none;
+  }
+
+  /* Zusammenfassung: auf großen Bildschirmen mitlaufend */
+  .paket__summe {
+    display: grid;
+    gap: var(--raum-l);
+  }
+
+  @media (min-width: 60em) {
+    .paket__summe {
+      position: sticky;
+      top: calc(var(--header-hoehe) + var(--raum-l));
+    }
+  }
+
+  .summe {
+    display: grid;
+    gap: var(--raum-xs);
+    padding: var(--raum-xl);
+    color: var(--farbe-text);
+    background: var(--farbe-hintergrund);
+    border-top: 4px solid var(--farbe-primaer);
+  }
+
+  .summe__titel {
+    font-weight: 700;
+  }
+
+  .summe__betrag {
+    font-family: var(--schrift-titel);
+    font-weight: var(--titel-staerke);
+    font-stretch: var(--titel-breite);
+    font-size: var(--text-preis);
+    line-height: 1.05;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--farbe-titel);
+  }
+
+  /* Solange ein Preis fehlt, steht dort ein Satz statt einer Zahl */
+  .summe__betrag[data-offen] {
+    font-family: var(--schrift-sans);
+    font-weight: 400;
+    font-stretch: normal;
+    font-size: var(--text-basis);
+    line-height: var(--zeilenhoehe-text);
+    color: var(--farbe-text-leise);
+  }
+
+  .summe__leise,
+  .summe__lokal,
+  .paket__leise {
+    color: var(--farbe-text-leise);
+    font-size: var(--text-klein);
+  }
+
+  .summe__zeile {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--raum-2xs) var(--raum-m);
+    margin-top: var(--raum-s);
+    padding-top: var(--raum-s);
+    border-top: var(--linie-duenn) solid var(--farbe-linie);
+  }
+
+  .summe__erst {
+    font-weight: 600;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .summe__dauer {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--raum-xs);
+    color: var(--farbe-text-leise);
+  }
+
+  .summe__dauer :global(.icon) {
+    flex: none;
+    margin-top: 0.2em;
+    color: var(--farbe-link);
+  }
+
+  .summe__knopf {
+    justify-self: start;
+    margin-block: var(--raum-s);
+  }
+
+  .summe__mitbringen {
+    font-size: var(--text-klein);
+  }
+
+  .paket__kleingedruckt {
+    display: grid;
+    gap: var(--raum-s);
+    max-width: var(--textbreite);
+  }
+</style>

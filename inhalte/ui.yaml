@@ -77,6 +77,24 @@ preise:
     de: "Der genaue Betrag richtet sich nach Umfang und Fragestellung. Sie erhalten vorab einen Kostenvoranschlag."
     en: "The exact amount depends on the scope and the question. You will receive a cost estimate in advance."
 
+# Paketrechner im Abschnitt „Kosten“ (Inhalte der Pakete: inhalte/pakete.yaml)
+paket:
+  ueberschrift: { de: "Paket und Preis", en: "Package and fee" }
+  erstgespraech_frage: { de: "Wie möchten Sie das Erstgespräch führen?", en: "How would you like to have the initial consultation?" }
+  enthalten: { de: "Enthalten", en: "Included" }
+  empfohlen: { de: "Empfohlen", en: "Recommended" }
+  zusaetzlich: { de: "Zusätzlich wählbar", en: "Optional" }
+  entfaellt: { de: "Entfällt wegen Ihres Vorbefunds", en: "Not needed because of your previous report" }
+  gesamt: { de: "Paketpreis", en: "Package price" }
+  gesamt_offen:
+    de: "Der Paketpreis wird angezeigt, sobald alle Einzelpreise feststehen."
+    en: "The package price will be shown once all individual fees are set."
+  inklusive_erstgespraech: { de: "inklusive Erstgespräch", en: "including the initial consultation" }
+  nur_erstgespraech: { de: "Nur das Erstgespräch", en: "Initial consultation only" }
+  lokal:
+    de: "Ihre Auswahl bleibt in Ihrem Browser. Sie wird weder gespeichert noch übertragen."
+    en: "Your selection stays in your browser. It is neither stored nor transmitted."
+
 selbsttest:
   ueberschrift: { de: "Kostenlose Selbsteinschätzung", en: "Free self-assessment" }
   auswahl_frage: { de: "Für wen möchten Sie den Fragebogen ausfüllen?", en: "Who are you filling in the questionnaire for?" }

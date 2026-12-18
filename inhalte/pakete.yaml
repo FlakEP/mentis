@@ -1,0 +1,104 @@
+# ===================================================================
+#  DIAGNOSTIKPAKETE (Deutsch und Englisch)
+#  Erscheint im Abschnitt „Kosten“ der Leistungsseite (Paketrechner).
+#
+#  ENTWURF: Die Zusammensetzung der Pakete ist noch nicht entschieden.
+#  Bausteine, Texte und Preise bitte prüfen und anpassen.
+#
+#  Arten von Bausteinen:
+#    fest       – immer im Paket enthalten
+#    empfohlen  – gehört zum empfohlenen Paket; entfällt nur, wenn ein passender
+#                 Vorbefund vorliegt (Feld „entfaellt_bei“, siehe „vorbefunde“ unten)
+#    optional   – kann zusätzlich gewählt werden
+#  Preise: nur die Zahl in Euro (z. B. 120) oder ein Platzhalter.
+# ===================================================================
+
+erstgespraech:
+  titel: { de: "Erstgespräch", en: "Initial consultation" }
+  text:
+    de: >-
+      Im Erstgespräch lernen wir uns kennen, besprechen Ihr Anliegen und klären,
+      welche Diagnostik sinnvoll ist. Der Preis gilt nur für dieses Gespräch und
+      verpflichtet Sie nicht zu einer weiteren Diagnostik. Entscheiden Sie sich
+      danach für ein Paket, ist das Erstgespräch im Paketpreis bereits enthalten.
+    en: >-
+      In the initial consultation we get to know each other, talk about your concerns
+      and clarify which assessment makes sense. The fee covers this consultation only
+      and does not commit you to any further assessment. If you then decide on a
+      package, the consultation is already included in the package price.
+  arten:
+    online:
+      titel: { de: "Online per Video", en: "Online via video" }
+      text: { de: "Von zu Hause oder unterwegs", en: "From home or on the go" }
+      preis: "[[PLATZHALTER: Preis Erstgespräch online]]"
+    vor_ort:
+      titel: { de: "Vor Ort", en: "In person" }
+      text: { de: "In unseren Räumlichkeiten in Berlin-Dahlem", en: "At our premises in Berlin-Dahlem" }
+      preis: "[[PLATZHALTER: Preis Erstgespräch vor Ort]]"
+
+vorbefunde:
+  leistungsdiagnostik:
+    frage:
+      de: >-
+        Wurde bei Ihnen in den letzten fünf Jahren eine Leistungsdiagnostik
+        (zum Beispiel ein Intelligenztest) durchgeführt, und waren Sie dabei
+        mindestens 16 Jahre alt?
+      en: >-
+        Have you had a cognitive assessment (for example an intelligence test)
+        in the last five years, at the age of 16 or older?
+    ja: { de: "Ja", en: "Yes" }
+    nein: { de: "Nein oder weiß nicht", en: "No or not sure" }
+    hinweis_ja:
+      de: >-
+        Dann empfehlen wir keine erneute Leistungsdiagnostik. Bitte bringen Sie
+        den Befund zum Erstgespräch mit.
+      en: >-
+        In that case we do not recommend a new cognitive assessment. Please bring
+        the report to your initial consultation.
+
+pakete:
+  - id: adhs-erwachsene
+    bereich: adhs
+    titel: { de: "ADHS-Diagnostik für Erwachsene", en: "ADHD assessment for adults" }
+    text:
+      de: "Unser empfohlenes Paket. Zusätzliche Bausteine können Sie dazuwählen."
+      en: "Our recommended package. You can add further modules."
+    bausteine:
+      - id: anamnese
+        art: fest
+        titel: { de: "Ausführliches Gespräch zur Lebensgeschichte", en: "Detailed interview on your life history" }
+        text: { de: "Aktuelle Situation, Kindheit und Entwicklung", en: "Current situation, childhood and development" }
+        preis: "[[PLATZHALTER: Preis Anamnese]]"
+      - id: frageboegen
+        art: fest
+        titel: { de: "Standardisierte Fragebögen", en: "Standardised questionnaires" }
+        text: { de: "Selbsteinschätzung und Auswertung", en: "Self-assessment and scoring" }
+        preis: "[[PLATZHALTER: Preis Fragebögen]]"
+      - id: aufmerksamkeit
+        art: fest
+        titel: { de: "Testverfahren zu Aufmerksamkeit und Konzentration", en: "Tests of attention and concentration" }
+        text: { de: "Standardisierte Tests am Termin", en: "Standardised tests during the appointment" }
+        preis: "[[PLATZHALTER: Preis Aufmerksamkeitstests]]"
+      - id: befund
+        art: fest
+        titel: { de: "Schriftlicher Befund und Abschlussgespräch", en: "Written report and final consultation" }
+        text: { de: "Ergebnisse und Empfehlungen", en: "Results and recommendations" }
+        preis: "[[PLATZHALTER: Preis Befund und Abschlussgespräch]]"
+      - id: leistungsdiagnostik
+        art: empfohlen
+        entfaellt_bei: leistungsdiagnostik
+        titel: { de: "Leistungsdiagnostik", en: "Cognitive assessment" }
+        text:
+          de: "Hilft, Aufmerksamkeitsprobleme von anderen Ursachen abzugrenzen"
+          en: "Helps to distinguish attention problems from other causes"
+        preis: "[[PLATZHALTER: Preis Leistungsdiagnostik]]"
+      - id: fremdbeurteilung
+        art: optional
+        titel: { de: "Gespräch mit einer Bezugsperson", en: "Interview with a person close to you" }
+        text:
+          de: "Zum Beispiel mit Eltern oder Partnerin bzw. Partner"
+          en: "For example with a parent or partner"
+        preis: "[[PLATZHALTER: Preis Gespräch mit Bezugsperson]]"
+    mitbringen:
+      de: "Bitte bringen Sie, wenn vorhanden, Ihre Schulzeugnisse mit, vor allem aus der Grundschulzeit."
+      en: "If available, please bring your school reports, especially from primary school."
