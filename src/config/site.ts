@@ -32,6 +32,7 @@ export type SeitenId =
   | 'klinisch'
   | 'ueber_uns'
   | 'kontakt'
+  | 'buchung'
   | 'impressum'
   | 'datenschutz';
 
@@ -72,6 +73,7 @@ export const SEITEN: Record<SeitenId, { de: string; en: string; datei: string }>
   },
   ueber_uns: { de: '/ueber-uns/', en: '/en/about/', datei: 'ueber-uns' },
   kontakt: { de: '/kontakt/', en: '/en/contact/', datei: 'kontakt' },
+  buchung: { de: '/erstgespraech-buchen/', en: '/en/book-consultation/', datei: 'buchung' },
   impressum: { de: '/impressum/', en: '/en/legal-notice/', datei: 'impressum' },
   datenschutz: { de: '/datenschutz/', en: '/en/privacy/', datei: 'datenschutz' },
 };
@@ -95,6 +97,12 @@ export const ANKER = {
 /** Adresse einer Seite in der gewünschten Sprache. */
 export function seitenUrl(id: SeitenId, sprache: Sprache): string {
   return SEITEN[id][sprache];
+}
+
+/** Adresse der Buchungsseite, auf Wunsch mit vorausgewählter Gesprächsart (online / vor_ort). */
+export function buchungUrl(sprache: Sprache, art?: 'online' | 'vor_ort'): string {
+  const basis = seitenUrl('buchung', sprache);
+  return art ? `${basis}?art=${art}` : basis;
 }
 
 /** Adresse der Kontaktseite mit vorausgewähltem Anliegen (funktioniert auch ohne JavaScript). */

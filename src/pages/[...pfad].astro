@@ -3,6 +3,7 @@
 // Die eigentlichen Seiten stehen in src/components/seiten/. Neue Sprache: in site.ts freischalten.
 // Im Wartungsmodus (site.ts → WARTUNGSMODUS) entsteht nur die Startadresse mit der Platzhalterseite.
 import type { GetStaticPaths } from 'astro';
+import Buchungsseite from '../components/seiten/Buchungsseite.astro';
 import Kontaktseite from '../components/seiten/Kontaktseite.astro';
 import Leistungsseite from '../components/seiten/Leistungsseite.astro';
 import Rechtstextseite from '../components/seiten/Rechtstextseite.astro';
@@ -35,4 +36,5 @@ const { id, sprache } = Astro.props;
 {(id === 'adhs' || id === 'intelligenz' || id === 'klinisch') && <Leistungsseite bereich={id} sprache={sprache} />}
 {id === 'ueber_uns' && <UeberUnsSeite sprache={sprache} />}
 {id === 'kontakt' && <Kontaktseite sprache={sprache} />}
+{id === 'buchung' && <Buchungsseite sprache={sprache} />}
 {(id === 'impressum' || id === 'datenschutz') && <Rechtstextseite art={id} sprache={sprache} />}
