@@ -49,3 +49,18 @@ Die Fragebögen in `inhalte/selbsttests/` sind **eigene, nicht validierte** Form
 - [ ] Mit der Tastatur bedienen (Tab, Enter, Esc): Menü, Dialog, Tests, Formular.
 - [ ] Browser-Entwicklertools → Netzwerk: Beim Seitenaufruf darf nichts von fremden Servern geladen werden.
 - [ ] `npm run check:livegang` läuft fehlerfrei durch.
+
+## F. Online-Buchung und Pakete
+
+Die Buchung bleibt aus, bis in `src/config/buchung.ts` die Adresse des Buchungsdienstes steht.
+
+- [ ] **Antwort der Psychotherapeutenkammer** liegt vor, und das Angebot (ADHS-Diagnostik für Erwachsene, Selbstzahler) ist so erlaubt.
+- [ ] Server gemietet und eingerichtet (`buchungsdienst/ANLEITUNG.md`), **AVV mit dem Serveranbieter** abgeschlossen und abgelegt.
+- [ ] **Zoho Mail Lite** statt Free (Free kann nicht per SMTP versenden), AVV mit Zoho abgelegt.
+- [ ] Videodienst gewählt (Vorschlag: RED connect), AVV abgeschlossen, Ablauf für den Videolink geklärt.
+- [ ] Datenschutzerklärung Abschnitt 6 (Online-Terminbuchung): Platzhalter gefüllt und geprüft.
+- [ ] **Buchungsbedingungen** prüfen lassen: Rechnung nach dem Termin, kostenfreie Absage bis 48 Stunden vorher, Regel bei späterer Absage oder Nichterscheinen (Platzhalter in `inhalte/seiten/de/buchung.md`).
+- [ ] Klären, ob für die online gebuchten Termine eine **Widerrufsbelehrung** nötig ist. Für Behandlungsverträge (§ 630a BGB) gilt das Widerrufsrecht für Fernabsatzverträge nach § 312 Abs. 2 Nr. 7 BGB in der Regel nicht. Der Knopf „Zahlungspflichtig buchen“ (§ 312j BGB) bleibt trotzdem.
+- [ ] Preise und Bausteine der Pakete in `inhalte/pakete.yaml` festgelegt, ebenso Dauer des Erstgesprächs (auch `DAUER_MINUTEN` auf dem Server).
+- [ ] Testbuchung mit einer eigenen E-Mail-Adresse: Bestätigungsmail kommt an, Link funktioniert, Termin erscheint im Kalender, Absage gibt den Termin wieder frei.
+- [ ] Zeitfenster und Höchstzahlen für beide eingetragen.
