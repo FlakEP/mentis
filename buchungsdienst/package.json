@@ -1,0 +1,22 @@
+{
+  "name": "mentis-uno-buchungsdienst",
+  "private": true,
+  "type": "module",
+  "description": "Buchungsdienst für das Erstgespräch: freie Zeiten aus Radicale, Buchung, Bestätigung, Absage",
+  "scripts": {
+    "start": "node --experimental-strip-types src/server.ts",
+    "dev": "node --experimental-strip-types --watch src/server.ts",
+    "check": "tsc --noEmit && vitest run"
+  },
+  "engines": { "node": ">=22.6" },
+  "dependencies": {
+    "ical.js": "^2.2.1",
+    "nodemailer": "^10.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
+  }
+}

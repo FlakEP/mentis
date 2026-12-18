@@ -33,6 +33,7 @@ export type SeitenId =
   | 'ueber_uns'
   | 'kontakt'
   | 'buchung'
+  | 'termin'
   | 'impressum'
   | 'datenschutz';
 
@@ -74,6 +75,8 @@ export const SEITEN: Record<SeitenId, { de: string; en: string; datei: string }>
   ueber_uns: { de: '/ueber-uns/', en: '/en/about/', datei: 'ueber-uns' },
   kontakt: { de: '/kontakt/', en: '/en/contact/', datei: 'kontakt' },
   buchung: { de: '/erstgespraech-buchen/', en: '/en/book-consultation/', datei: 'buchung' },
+  // Seite hinter dem Link in der Bestätigungs-E-Mail (Adresse auch im Buchungsdienst, buchungen.ts)
+  termin: { de: '/termin/', en: '/en/appointment/', datei: 'termin' },
   impressum: { de: '/impressum/', en: '/en/legal-notice/', datei: 'impressum' },
   datenschutz: { de: '/datenschutz/', en: '/en/privacy/', datei: 'datenschutz' },
 };

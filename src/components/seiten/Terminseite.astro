@@ -1,0 +1,152 @@
+---
+// Vorlage „Ihr Termin“: Seite hinter dem Link in der Bestätigungs-E-Mail. Zeigt den Termin und erlaubt
+// Bestätigen, Absagen und Verschieben (bis 48 Stunden vorher). Der Schlüssel steht hinter „#“ im Link und
+// wird nur an den Buchungsdienst geschickt. Texte: inhalte/seiten/<sprache>/termin.md. Bedienung: src/scripts/termin.ts.
+import { BUCHUNG_API } from '../../config/buchung';
+import { buchungUrl, type Sprache } from '../../config/site';
+import Basis from '../../layouts/Basis.astro';
+import { holeBuchungsseite, holeKontaktdaten, holeTerminseite } from '../../lib/inhalte';
+import SeitenKopf from '../SeitenKopf.astro';
+import Terminwahl from '../Terminwahl.astro';
+import Text from '../Text.astro';
+
+interface Props {
+  sprache: Sprache;
+}
+
+const { sprache } = Astro.props;
+const d = (await holeTerminseite(sprache)).data;
+const b = (await holeBuchungsseite(sprache)).data;
+const kontakt = await holeKontaktdaten(sprache);
+const api = BUCHUNG_API === 'demo' && !import.meta.env.DEV ? '' : BUCHUNG_API.trim();
+const mitEmail = (text: string) => text.replace('{email}', kontakt.email);
+
+const texte = {
+  laedt: b.termin.laedt,
+  keine: b.termin.keine,
+  fehlerZeiten: b.termin.fehler,
+  woche: b.termin.woche,
+  uhr: b.termin.uhr,
+  art: d.art,
+  status: d.status,
+  bestaetigtText: d.bestaetigt_text,
+  abgesagtText: d.abgesagt_text,
+  verschobenText: d.verschoben_text,
+  zuSpaet: mitEmail(d.zu_spaet),
+  fehler: mitEmail(d.fehler),
+  absagenFrage: d.absagen_frage,
+};
+---
+
+<Basis sprache={sprache} seite="termin" titel={d.seitentitel} beschreibung={d.beschreibung} noindex={d.noindex}>
+  <SeitenKopf ueberschrift={d.einstieg.ueberschrift} unterzeile={d.einstieg.unterzeile} />
+
+  <section class="abschnitt">
+    <div class="inhalt termin" data-termin data-api={api} data-sprache={sprache} data-texte={JSON.stringify(texte)}>
+      <p class="termin__meldung" role="status" data-meldung>{d.laedt}</p>
+
+      <div class="termin__unbekannt" hidden data-unbekannt>
+        <p><Text text={d.unbekannt} /></p>
+        <a class="button button--primaer" href={buchungUrl(sprache)}>{d.neu_buchen}</a>
+      </div>
+
+      <div class="termin__karte" hidden data-karte>
+        <p class="termin__status" data-status></p>
+        <h2 class="termin__art" data-art></h2>
+        <p class="termin__zeit" data-zeit></p>
+        <div class="termin__knoepfe">
+          <button type="button" class="button button--primaer" hidden data-bestaetigen>{d.bestaetigen}</button>
+          <button type="button" class="button button--sekundaer" hidden data-verschieben>{d.verschieben}</button>
+          <button type="button" class="button button--sekundaer" hidden data-absagen>{d.absagen}</button>
+        </div>
+        <div class="termin__frage" hidden data-absagen-frage>
+          <p>{d.absagen_frage}</p>
+          <button type="button" class="button button--primaer" data-absagen-ja>{d.absagen_ja}</button>
+        </div>
+        <p class="termin__hinweis" hidden data-zu-spaet><Text text={mitEmail(d.zu_spaet)} /></p>
+      </div>
+
+      <div class="termin__verschieben" hidden data-verschieben-bereich>
+        <h2>{d.verschieben}</h2>
+        <Terminwahl vorige={b.termin.vorige_woche} naechste={b.termin.naechste_woche} />
+        <button type="button" class="button button--primaer" disabled data-verschieben-ja>{d.verschieben_knopf}</button>
+      </div>
+    </div>
+  </section>
+</Basis>
+
+<script>
+  import '../../scripts/termin.ts';
+</script>
+
+<style>
+  .termin {
+    display: grid;
+    gap: var(--raum-xl);
+    max-width: 52rem;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .termin__meldung:empty {
+    display: none;
+  }
+
+  .termin__unbekannt {
+    display: grid;
+    justify-items: start;
+    gap: var(--raum-m);
+    max-width: var(--textbreite);
+  }
+
+  .termin__karte {
+    display: grid;
+    gap: var(--raum-s);
+    padding: var(--raum-xl);
+    background: var(--farbe-flaeche);
+    border-top: 4px solid var(--farbe-titel);
+  }
+
+  .termin__status {
+    font-weight: 700;
+    font-size: var(--text-klein);
+  }
+
+  .termin__art {
+    font-size: var(--text-h3);
+  }
+
+  .termin__zeit {
+    font-size: var(--text-gross);
+  }
+
+  .termin__knoepfe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--raum-s);
+    margin-top: var(--raum-s);
+  }
+
+  .termin__frage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--raum-s) var(--raum-m);
+  }
+
+  .termin__hinweis {
+    max-width: var(--textbreite);
+    color: var(--farbe-text-leise);
+  }
+
+  .termin__verschieben {
+    display: grid;
+    gap: var(--raum-m);
+  }
+
+  .termin__verschieben > .button {
+    justify-self: start;
+  }
+</style>

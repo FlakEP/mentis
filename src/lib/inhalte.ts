@@ -48,6 +48,10 @@ export async function holeBuchungsseite(sprache: Sprache) {
   return (await getEntry('buchung', `${sprache}/buchung`)) ?? fehlt('buchung', sprache);
 }
 
+export async function holeTerminseite(sprache: Sprache) {
+  return (await getEntry('termin', `${sprache}/termin`)) ?? fehlt('termin', sprache);
+}
+
 export async function holeKontaktseite(sprache: Sprache) {
   return (await getEntry('kontakt', `${sprache}/kontakt`)) ?? fehlt('kontakt', sprache);
 }
