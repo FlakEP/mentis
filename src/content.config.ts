@@ -7,6 +7,7 @@ import { parse as parseYaml } from 'yaml';
 import {
   kontaktSchema,
   leistungsseiteSchema,
+  paketeSchema,
   rechtstextSchema,
   selbsttestSchema,
   startseiteSchema,
@@ -20,6 +21,12 @@ const SEITEN = './inhalte/seiten';
 const ui = defineCollection({
   loader: file('./inhalte/ui.yaml', { parser: (inhalt) => ({ ui: parseYaml(inhalt) }) }),
   schema: uiSchema,
+});
+
+// Diagnostikpakete: die ganze Datei pakete.yaml ist ein einziger Eintrag mit der ID „pakete“.
+const pakete = defineCollection({
+  loader: file('./inhalte/pakete.yaml', { parser: (inhalt) => ({ pakete: parseYaml(inhalt) }) }),
+  schema: paketeSchema,
 });
 
 // Seiten: je Seitentyp eine Sammlung, jeweils für Deutsch und Englisch (IDs wie „de/startseite“).
@@ -57,4 +64,4 @@ const selbsttests = defineCollection({
   schema: selbsttestSchema,
 });
 
-export const collections = { ui, startseite, leistungsseiten, ueberUns, kontakt, rechtstexte, selbsttests };
+export const collections = { ui, pakete, startseite, leistungsseiten, ueberUns, kontakt, rechtstexte, selbsttests };

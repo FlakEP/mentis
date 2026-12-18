@@ -6,9 +6,11 @@ import { join, relative } from 'node:path';
 import { parse as parseYaml, YAMLParseError } from 'yaml';
 import type { z } from 'astro/zod';
 import { pruefeFragebogen } from './auswertung';
+import { pruefePakete } from './paket';
 import {
   kontaktSchema,
   leistungsseiteSchema,
+  paketeSchema,
   rechtstextSchema,
   selbsttestSchema,
   startseiteSchema,
@@ -106,6 +108,15 @@ export function pruefeInhalte(projektordner: string): string[] {
   const uiDatei = join(inhalte, 'ui.yaml');
   const ui = leseYaml(readFileSync(uiDatei, 'utf8'), 0);
   melde(uiDatei, ui.fehler ? [ui.fehler] : pruefeDaten(ui.daten, uiSchema));
+
+  // 1b. Diagnostikpakete: erst den Aufbau prüfen, dann die Verweise (Vorbefunde, eindeutige IDs)
+  const paketDatei = join(inhalte, 'pakete.yaml');
+  const pakete = leseYaml(readFileSync(paketDatei, 'utf8'), 0);
+  if (pakete.fehler) melde(paketDatei, [pakete.fehler]);
+  else {
+    const ergebnis = paketeSchema.safeParse(pakete.daten);
+    melde(paketDatei, ergebnis.success ? pruefePakete(ergebnis.data) : pruefeDaten(pakete.daten, paketeSchema));
+  }
 
   // 2. Seiten (Frontmatter zwischen den beiden ---)
   for (const sprache of ['de', 'en']) {

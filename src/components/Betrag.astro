@@ -1,0 +1,17 @@
+---
+// Gibt einen einzelnen Preis aus, z. B. „120 €“ (Deutsch) bzw. „€120“ (Englisch).
+// Ist noch kein Preis eingetragen, erscheint der markierte Platzhalter. Benutzt im Paketrechner.
+import type { Sprache } from '../config/site';
+import { alsZahl, formatiereBetrag } from '../lib/paket';
+import Text from './Text.astro';
+
+interface Props {
+  sprache: Sprache;
+  preis: string;
+}
+
+const { sprache, preis } = Astro.props;
+const zahl = alsZahl(preis);
+---
+
+{zahl === null ? <Text text={preis} /> : formatiereBetrag(zahl, sprache)}
