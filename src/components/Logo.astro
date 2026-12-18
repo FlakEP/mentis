@@ -1,7 +1,8 @@
 ---
-// Logo „mentis uno“ als Inline-SVG, aufgebaut aus den Original-Dateien in logo/.
-// Varianten: „voll“ (mit Unterzeile) und „kompakt“ (Bildmarke + Wortmarke, für kleine Bildschirme);
-// Ton „hell“ für helle Flächen, „negativ“ für den dunklen Footer. Benutzt in Header und Footer.
+// Logo „mentis uno“ als Inline-SVG: Kamerasucher mit gelbem Punkt (Bildmarke) und Wortmarke in Archivo.
+// Die Pfade stammen aus den Dateien in logo/ (Klassen „sucher“, „wort“, „unter“).
+// Varianten: „voll“ (mit Unterzeile) und „kompakt“ (ohne); Ton „hell“ für helle, „negativ“ für dunkle Flächen.
+// Benutzt in Header, Footer und Wartungsseite.
 import type { Sprache } from '../config/site';
 import { uebersetzer } from '../lib/inhalte';
 
@@ -15,8 +16,8 @@ interface Props {
 const { sprache, variante = 'voll', ton = 'hell', class: klasse } = Astro.props;
 const t = await uebersetzer(sprache);
 
-// ÄNDERN: Wird das Logo ersetzt, einfach die Dateien in logo/ austauschen (gleicher Aufbau:
-// zwei Bögen, Punkt, Wortmarke „mentis“, Wortmarke „uno“, Unterzeile).
+// ÄNDERN: Wird das Logo ersetzt, die Dateien in logo/ austauschen (gleicher Aufbau mit den Klassen
+// „sucher“, „wort“ und „unter“).
 const dateien = import.meta.glob<string>('../../logo/logo-mentis-uno-{de,en}.svg', {
   query: '?raw',
   import: 'default',
@@ -25,80 +26,60 @@ const dateien = import.meta.glob<string>('../../logo/logo-mentis-uno-{de,en}.svg
 const svg = dateien[`../../logo/logo-mentis-uno-${sprache}.svg`];
 if (!svg) throw new Error(`Logo-Datei logo/logo-mentis-uno-${sprache}.svg fehlt.`);
 
-const pfade = [...svg.matchAll(/<path d="([^"]+)"/g)].map((treffer) => treffer[1]);
-const [bogen1, bogen2, wortMentis, wortUno, unterzeile] = pfade;
-if (!unterzeile) throw new Error('Die Logo-Datei hat nicht den erwarteten Aufbau (5 Pfade).');
+const pfad = (klasse: string) => {
+  const treffer = svg.match(new RegExp(`class="${klasse}" d="([^"]+)"`));
+  if (!treffer?.[1]) throw new Error(`Die Logo-Datei hat keinen Pfad mit der Klasse „${klasse}“.`);
+  return treffer[1];
+};
+const sucher = pfad('sucher');
+const wort = pfad('wort');
+const unter = pfad('unter');
 
 const kompakt = variante === 'kompakt';
-// Ohne Unterzeile rückt die Wortmarke etwas nach unten, damit sie mittig zur Bildmarke steht.
-const viewBox = kompakt ? '6 6 400 88' : '6 6 400 88';
-const versatzWortmarke = kompakt ? 'translate(0 8)' : undefined;
 const titel = `${t('marke.name')} – ${t('marke.unterzeile')}`;
 ---
 
 <svg
   class:list={['logo', `logo--${ton}`, klasse]}
-  viewBox={viewBox}
+  viewBox={kompakt ? '0 0 252 40' : '0 0 252 56'}
   role="img"
   aria-label={titel}
   xmlns="http://www.w3.org/2000/svg"
 >
-  <path class="logo__bogen logo__bogen--1" d={bogen1}></path>
-  <path class="logo__bogen logo__bogen--2" d={bogen2}></path>
-  <circle class="logo__punkt" cx="50" cy="50" r="8"></circle>
-  <g transform={versatzWortmarke}>
-    <path class="logo__wort" d={wortMentis}></path>
-    <path class="logo__uno" d={wortUno}></path>
-  </g>
-  {!kompakt && <path class="logo__unterzeile" d={unterzeile} />}
+  <path class="logo__sucher" d={sucher}></path>
+  <circle class="logo__punkt" cx="20" cy="20" r="6.5"></circle>
+  <path class="logo__wort" d={wort}></path>
+  {!kompakt && <path class="logo__unterzeile" d={unter} />}
 </svg>
 
 <style>
   .logo {
-    --logo-bogen-1: var(--farbe-bogen-1);
-    --logo-bogen-2: var(--farbe-bogen-2);
-    --logo-punkt: var(--farbe-punkt);
-    --logo-wort: var(--ink);
-    --logo-uno: var(--terra-500);
-    --logo-unterzeile: var(--ink-muted);
+    --logo-sucher: var(--wald-700);
+    --logo-wort: var(--wald-900);
+    --logo-unterzeile: var(--text-leise-hell);
     display: block;
     height: auto;
     overflow: visible;
   }
 
   .logo--negativ {
-    --logo-bogen-1: var(--sage-300);
-    --logo-bogen-2: var(--terra-300);
-    --logo-punkt: var(--sand-100);
-    --logo-wort: var(--sand-100);
-    --logo-uno: var(--terra-300);
-    --logo-unterzeile: var(--footer-text-soft);
+    --logo-sucher: var(--text-auf-dunkel);
+    --logo-wort: var(--text-auf-dunkel);
+    --logo-unterzeile: var(--text-auf-dunkel-leise);
   }
 
-  .logo__bogen {
+  .logo__sucher {
     fill: none;
-    stroke-width: 8;
-    stroke-linecap: round;
-  }
-
-  .logo__bogen--1 {
-    stroke: var(--logo-bogen-1);
-  }
-
-  .logo__bogen--2 {
-    stroke: var(--logo-bogen-2);
+    stroke: var(--logo-sucher);
+    stroke-width: 4;
   }
 
   .logo__punkt {
-    fill: var(--logo-punkt);
+    fill: var(--signal-400);
   }
 
   .logo__wort {
     fill: var(--logo-wort);
-  }
-
-  .logo__uno {
-    fill: var(--logo-uno);
   }
 
   .logo__unterzeile {

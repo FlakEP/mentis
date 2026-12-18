@@ -125,55 +125,41 @@ Der Sprachumschalter verlinkt immer auf die **entsprechende** Seite der anderen 
 
 ---
 
-## 6. Gestaltung
+## 6. Gestaltung (Stand Dezember 2026: Richtung „Lichtung“)
 
 ### Haltung
-Ruhig, warm, vertrauenswürdig, hochwertig, eher wie ein gut gestaltetes Sachbuch als wie eine Klinikbroschüre. Viel Weißraum. Keine Stockfotos, keine Emojis, keine grellen Effekte und keine Floskeln wie „ganzheitlich“ oder „Ihr Wohlbefinden ist unser Anliegen“.
+Modern, seriös und wiedererkennbar: Wald, Ruhe und Fokus. Waldgrün mit einem einzigen Signalgelb, eine breite, kräftige Schrift für Überschriften, eckige Formen wie ein Kamerasucher. Effekte sparsam und mit Bedeutung: eine Bilder-Slideshow im Kopf der Startseite, ein Nervennetz in Gehirnform und ein Profilblatt, die sich beim Hinscrollen aufbauen. Keine Floskeln, keine Emojis.
 
 ### Farben (Tokens in `src/styles/tokens.css`)
 
 | Token | Wert | Verwendung |
 |---|---|---|
-| `--sand-50` | `#FBF8F3` | Seitenhintergrund |
-| `--sand-100` | `#F5EFE5` | abgesetzte Abschnitte, Karten |
-| `--sand-200` | `#EADFCE` | Linien, Rahmen |
-| `--sand-300` | `#D9C9B0` | Deko |
-| `--ink` | `#2F2A25` | Fließtext, Überschriften (13,4:1 auf sand-50) |
-| `--ink-soft` | `#5E554C` | Nebentexte (6,9:1 auf sand-50) |
-| `--sage-100` | `#E3EAE1` | ruhige Flächen, z. B. Selbsttest-Box |
-| `--sage-500` | `#6F8A73` | **nur Deko** (Logo, Bögen); 3,6:1, nicht für Text |
-| `--sage-700` | `#4F6A55` | Links, Fokus-Ring, Akzenttexte (5,6:1) |
-| `--terra-100` | `#F4E1D8` | Hinweisflächen |
-| `--terra-500` | `#B8644A` | **nur Deko/Logo** oder Schrift ≥ 24 px |
-| `--terra-600` | `#9E4F37` | Primär-Buttons mit Text in `--sand-50` (5,5:1) |
-| Footer | `--ink` als Hintergrund, Text `--sand-100` (12,4:1), Nebentext `#CFC4B6` (8,3:1) | |
+| `--lichtung-100` | `#E6EBE4` | Seitenhintergrund |
+| `--lichtung-50` | `#F4F7F2` | Karten, Formularflächen |
+| `--lichtung-200` | `#D3DFD7` | ruhige Flächen, Profilband |
+| `--lichtung-300` | `#C3CEC6` | Linien, Rahmen |
+| `--wald-700` | `#0F3B31` | Überschriften, Links, dunkle Abschnitte |
+| `--wald-800` | `#0B2A23` | sehr dunkle Abschnitte (Seitenköpfe, Netz) |
+| `--wald-900` | `#13211D` | Fließtext, Footer |
+| `--signal-400` | `#F4C542` | Primär-Buttons (Text `--wald-900`), Punkt im Logo, Akzente auf dunklem Grund – nie als Schrift auf hellem Grund |
+| `--moos-300` | `#8FC1AE` | nur Deko auf dunklem Grund (Netzlinien) |
 
-Ein Dark Mode ist nicht nötig (der Footer ist dunkel). Die Tokens sollen aber so benannt sein, dass er später ergänzt werden kann.
+Dunkle Abschnitte bekommen die Klasse `.dunkel` (in `global.css`); sie stellt nur die Bedeutungs-Farben um.
 
 ### Typografie
-- Überschriften: **Fraunces** (400–500, die kursive 400 sparsam für Akzentwörter, analog zu „*uno*“ im Logo).
-- Fließtext und UI: **Source Sans 3** (400, 600).
-- Grundgröße 18 px (1.125rem), Zeilenhöhe 1.6, Textspalten max. ca. 68 Zeichen.
-- Fluide Schriftskala mit `clamp()`, H1 auf Desktop etwa 56–64 px, mobil etwa 36–40 px.
+- Eine Familie: **Archivo** (variabel in Stärke und Breite), lokal über `@fontsource-variable/archivo`.
+- Überschriften 800, breit (`font-stretch` 115 %, h1 125 %), Fließtext 400 bei 100 % Breite.
+- Grundgröße 18 px, Zeilenhöhe 1,6, Textspalten max. ca. 68 Zeichen.
 
 ### Formen und Motive
-- Das wiederkehrende Motiv sind die **Bögen aus der Bildmarke** (zwei Kreisbögen um einen Punkt). Einsatz:
-  - im Hero als große, ruhige SVG-Komposition aus dünnen Bögen in `--sage-500` und `--terra-500` mit geringer Deckkraft und einer sanften Zeichen-Animation beim Laden (nur ohne `prefers-reduced-motion`),
-  - als kleine Nummernkreise bei den Ablaufschritten,
-  - als Initialen-Avatare auf „Über uns“ (Initialen in Fraunces, umgeben von den zwei Bögen),
-  - als kurzer Terrakotta-Bogen als Abschnittstrenner (sparsam).
-- Karten: Radius 20 px, Hintergrund `--sand-100`, feiner Rahmen `--sand-200`, kaum Schatten. Hover: sanftes Anheben (2 px) und ein Rahmen in `--sage-500`.
-- Buttons: Pillenform. Primär `--terra-600` mit Text `--sand-50`. Sekundär mit Rahmen in `--ink`.
-- Abschnitte wechseln zwischen `--sand-50` und `--sand-100`. Die Selbsttests stehen auf `--sage-100`.
-- Raster: max. Inhaltsbreite 1180 px, seitlicher Rand mobil 20 px.
-- Icons: wenige, schlichte Linien-Icons als Inline-SVG, aus einem npm-Paket lokal gebündelt (z. B. Lucide), kein Icon-CDN.
+- **Kamerasucher:** vier Ecken um einen gelben Punkt (Logo). Als Rahmen um Ziffern im Ablauf, Initialen auf „Über uns“, das Profilblatt und als kurzer Abschnittstrenner (`Bogen.astro`, Name historisch).
+- **Nervennetz in Gehirnform:** erzeugt beim Bauen in `src/lib/netz.ts`, groß und animiert auf der Startseite, ruhig als Deko in Seitenköpfen, Kontaktblock und Footer.
+- **Bilder:** Waldfotos in `src/assets/bilder/` (KI-generiert mit Nano Banana), werden beim Bauen als WebP in mehreren Größen ausgegeben.
+- Karten und Buttons eckig (Radius 0), keine Schatten.
+- Bewegung nur bei einem Anlass (Laden der Slideshow, Hinscrollen zu Netz und Profil) und nie bei „Bewegung reduzieren“. Die Slideshow hat eine Pause-Taste.
 
 ### Logo und Icons
-Aus `logo/` übernehmen:
-- Header: `logo-mentis-uno-de.svg` bzw. `-en.svg` (inline oder als `<img>` mit Alt-Text). Mobil darf die Unterzeile entfallen: Dann Bildmarke plus Wortmarke, eine eigene Variante als Komponente.
-- Footer: `-negativ`-Varianten.
-- `favicon.svg`, `favicon-32.png` und `apple-touch-icon-180.png` nach `public/`.
-- `og-image.png` (1200 × 630) per Skript aus dem Logo erzeugen: Sand-Hintergrund, Logo mittig, Leitsatz darunter.
+- `logo/`: Wortmarke als Pfade (Archivo 700, breit), Bildmarke `bildmarke.svg`, Favicons. `Logo.astro` liest die Pfade aus `logo-mentis-uno-de|en.svg` (Klassen `sucher`, `wort`, `unter`).
 
 ---
 

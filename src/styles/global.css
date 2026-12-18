@@ -61,19 +61,20 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--schrift-serif);
-  font-weight: 400;
+  font-family: var(--schrift-titel);
+  font-weight: var(--titel-staerke);
+  font-stretch: var(--titel-breite);
   line-height: var(--zeilenhoehe-titel);
-  letter-spacing: -0.012em;
+  letter-spacing: -0.02em;
+  color: var(--farbe-titel);
   text-wrap: balance;
-  /* Fraunces: weichere Formen und optische Größe passend zur Schriftgröße */
-  font-variation-settings: "SOFT" 50, "WONK" 0;
 }
 
 h1 {
   font-size: var(--text-h1);
-  letter-spacing: -0.022em;
-  line-height: 1.06;
+  font-stretch: var(--titel-breite-hero);
+  letter-spacing: -0.03em;
+  line-height: 0.98;
 }
 
 h2 {
@@ -82,17 +83,17 @@ h2 {
 
 h3 {
   font-size: var(--text-h3);
-  font-weight: 500;
-  letter-spacing: -0.005em;
-  line-height: 1.25;
+  font-weight: 700;
+  font-stretch: 105%;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
 /* Akzentwort, z. B. *sorgfältigen* in der Hero-Überschrift (wie „uno“ im Logo) */
+/* Früheres Akzentwort (*Sternchen* in inhalte/): wird heute nicht mehr hervorgehoben */
 h1 em,
 h2 em {
-  font-style: italic;
-  color: var(--farbe-akzent);
-  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-style: normal;
 }
 
 p {
@@ -100,7 +101,7 @@ p {
 }
 
 strong {
-  font-weight: 600;
+  font-weight: 650;
 }
 
 /* ---------- Links ---------- */
@@ -121,7 +122,7 @@ a:hover {
 :focus-visible {
   outline: var(--fokus-breite) solid var(--farbe-fokus);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 /* ---------- Layout-Hilfen ---------- */
@@ -144,15 +145,34 @@ a:hover {
   background: var(--farbe-flaeche-ruhig);
 }
 
+/* Dunkle Abschnitte (Waldgrün): stellt nur die Bedeutungs-Farben um */
+.dunkel {
+  --farbe-hintergrund: var(--wald-700);
+  --farbe-flaeche: var(--wald-800);
+  --farbe-flaeche-ruhig: var(--wald-800);
+  --farbe-linie: var(--moos-500);
+  --farbe-text: var(--text-auf-dunkel);
+  --farbe-text-leise: var(--text-auf-dunkel-leise);
+  --farbe-titel: var(--text-auf-dunkel);
+  --farbe-link: var(--text-auf-dunkel);
+  --farbe-akzent-text: var(--signal-400);
+  --farbe-fokus: var(--signal-400);
+  --farbe-sucher: var(--text-auf-dunkel);
+  background: var(--farbe-hintergrund);
+  color: var(--farbe-text);
+}
+
+.dunkel--tief {
+  --farbe-hintergrund: var(--wald-800);
+}
+
 /* Kleine Überzeile über Abschnittsüberschriften */
 .ueberzeile {
   display: block;
   font-family: var(--schrift-sans);
   font-size: var(--text-klein);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--farbe-link);
+  font-weight: 650;
+  color: var(--farbe-akzent-text);
   margin-bottom: var(--raum-s);
 }
 
@@ -177,7 +197,7 @@ a:hover {
   border: 0;
 }
 
-/* ---------- Buttons (Pillenform) ---------- */
+/* ---------- Buttons (eckig, wie der Sucher) ---------- */
 .button {
   display: inline-flex;
   align-items: center;
@@ -189,7 +209,7 @@ a:hover {
   border-radius: var(--radius-pille);
   font-family: var(--schrift-sans);
   font-size: 1.0625rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.005em;
   text-align: center;
@@ -240,7 +260,7 @@ a:hover {
 /* ---------- Platzhalter: nur im Entwicklungsmodus gelb markiert, im Build normaler Text ---------- */
 [data-entwicklung] .platzhalter {
   background: var(--platzhalter-hintergrund);
-  color: var(--ink);
+  color: var(--wald-900);
   outline: 1px dashed var(--platzhalter-rahmen);
   border-radius: 3px;
   padding: 0 0.2em;
@@ -345,7 +365,7 @@ a:hover {
   position: absolute;
   left: 0;
   top: -0.05em;
-  font-family: var(--schrift-serif);
+  font-family: var(--schrift-titel);
   font-size: 1.2em;
   color: var(--farbe-akzent-text);
   font-variant-numeric: lining-nums;

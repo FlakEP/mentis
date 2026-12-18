@@ -6,73 +6,79 @@
 
 :root {
   /* ------------------------------------------------------------------
-     1. Grundfarben (Palette)
-     ÄNDERN: Farbwerte hier anpassen. Die Kontrastangaben beziehen sich
-     auf den Seitenhintergrund --sand-50. Text muss mindestens 4,5:1 haben.
+     1. Grundfarben (Palette „Lichtung“: Waldgrün, Lichtungsgrau, Signalgelb)
+     ÄNDERN: Farbwerte hier anpassen. Kontrastangaben beziehen sich auf
+     --lichtung-100 (hell) bzw. --wald-800 (dunkel). Text braucht mindestens 4,5:1.
      ------------------------------------------------------------------ */
-  --sand-50: #fbf8f3;   /* Seitenhintergrund */
-  --sand-100: #f5efe5;  /* abgesetzte Abschnitte, Karten */
-  --sand-200: #eadfce;  /* Linien, Rahmen */
-  --sand-300: #d9c9b0;  /* Deko */
-  --sand-600: #8c7f70;  /* Ränder von Eingabefeldern (3,7:1 – Mindestkontrast für Bedienelemente) */
+  --lichtung-50: #f4f7f2;   /* Karten, Formularflächen */
+  --lichtung-100: #e6ebe4;  /* Seitenhintergrund */
+  --lichtung-200: #d3dfd7;  /* ruhige Flächen, Profilband */
+  --lichtung-300: #c3cec6;  /* Linien, Rahmen */
 
-  --ink: #2f2a25;       /* Fließtext, Überschriften (13,4:1) */
-  --ink-soft: #5e554c;  /* Nebentexte (6,9:1) */
-  --ink-muted: #776c61; /* nur Logo-Unterzeile und Deko */
+  --moos-300: #8fc1ae;      /* nur Deko auf dunklem Grund (Netz, Linien) */
+  --moos-400: #6e9488;      /* nur Deko */
+  --moos-500: #4f7f71;      /* Rahmen auf dunklem Grund */
+  --moos-600: #5e7068;      /* Ränder von Eingabefeldern (4,6:1 auf --lichtung-50) */
 
-  --sage-100: #e3eae1;  /* ruhige Flächen, z. B. Selbsttest-Box */
-  --sage-300: #a9bda9;  /* nur Deko auf dunklem Grund (Logo negativ) */
-  --sage-500: #6f8a73;  /* nur Deko (Logo, Bögen) – nicht für Text */
-  --sage-700: #4f6a55;  /* Links, Fokus-Ring, Akzenttexte (5,6:1) */
+  --wald-600: #2f5e52;      /* nur Deko */
+  --wald-700: #0f3b31;      /* Überschriften, Links, dunkle Abschnitte (10,9:1) */
+  --wald-800: #0b2a23;      /* sehr dunkle Abschnitte, Hero */
+  --wald-900: #13211d;      /* Fließtext (14,6:1), Footer */
 
-  --terra-100: #f4e1d8; /* Hinweisflächen */
-  --terra-300: #e0937a; /* nur Deko auf dunklem Grund (Logo negativ) */
-  --terra-500: #b8644a; /* nur Deko/Logo oder Schrift ab 24 px */
-  --terra-600: #9e4f37; /* Primär-Buttons (Text --sand-50, 5,5:1) */
-  --terra-700: #86412c; /* Primär-Button beim Überfahren */
+  --text-leise-hell: #3e4f49;  /* Nebentexte auf hellem Grund (7,7:1) */
+  --text-auf-dunkel: #f4f7f2;  /* Text auf --wald-700/800 (11:1) */
+  --text-auf-dunkel-leise: #c9d8d1; /* Nebentext auf dunklem Grund (8:1) */
 
-  --footer-text-soft: #cfc4b6; /* Nebentext im Footer (8,3:1 auf --ink) */
+  --signal-100: #fbf0c9;    /* Hinweisflächen */
+  --signal-400: #f4c542;    /* Primär-Buttons (Text --wald-900, 10,6:1), Akzent auf dunklem Grund */
+  --signal-500: #e5b22a;    /* Primär-Button beim Überfahren */
 
   --platzhalter-hintergrund: #fff1a8; /* Markierung offener Platzhalter (nur Entwicklung) */
   --platzhalter-rahmen: #d9b300;
 
   /* ------------------------------------------------------------------
      2. Bedeutungs-Farben
-     Komponenten verwenden diese Namen statt der Palette. So lässt sich
-     später ein Dark Mode ergänzen, indem man nur diesen Block umstellt.
+     Komponenten verwenden diese Namen statt der Palette. Dunkle Abschnitte
+     (Klasse .dunkel in global.css) stellen nur diesen Block um.
      ------------------------------------------------------------------ */
-  --farbe-hintergrund: var(--sand-50);
-  --farbe-flaeche: var(--sand-100);
-  --farbe-flaeche-ruhig: var(--sage-100);
-  --farbe-flaeche-hinweis: var(--terra-100);
-  --farbe-linie: var(--sand-200);
-  --farbe-deko: var(--sand-300);
-  --farbe-feldrand: var(--sand-600);
+  --farbe-hintergrund: var(--lichtung-100);
+  --farbe-flaeche: var(--lichtung-50);
+  --farbe-flaeche-ruhig: var(--lichtung-200);
+  --farbe-flaeche-hinweis: var(--signal-100);
+  --farbe-linie: var(--lichtung-300);
+  --farbe-deko: var(--moos-400);
+  --farbe-feldrand: var(--moos-600);
 
-  --farbe-text: var(--ink);
-  --farbe-text-leise: var(--ink-soft);
-  --farbe-link: var(--sage-700);
-  --farbe-akzent: var(--terra-500);       /* nur Schrift ab 24 px oder Deko */
-  --farbe-akzent-text: var(--terra-600);  /* Akzent für kleinere Schrift */
-  --farbe-fokus: var(--sage-700);
+  --farbe-text: var(--wald-900);
+  --farbe-text-leise: var(--text-leise-hell);
+  --farbe-titel: var(--wald-700);
+  --farbe-link: var(--wald-700);
+  --farbe-akzent: var(--signal-400);      /* nur Deko oder auf dunklem Grund */
+  --farbe-akzent-text: var(--wald-700);   /* Akzent für Schrift auf hellem Grund */
+  --farbe-fokus: var(--wald-700);
 
-  --farbe-primaer: var(--terra-600);
-  --farbe-primaer-hover: var(--terra-700);
-  --farbe-auf-primaer: var(--sand-50);
+  --farbe-primaer: var(--signal-400);
+  --farbe-primaer-hover: var(--signal-500);
+  --farbe-auf-primaer: var(--wald-900);
 
-  --farbe-bogen-1: var(--sage-500);  /* linker Bogen der Bildmarke */
-  --farbe-bogen-2: var(--terra-500); /* rechter Bogen der Bildmarke */
-  --farbe-punkt: var(--ink);         /* Punkt in der Mitte */
+  --farbe-sucher: var(--wald-700);   /* Ecken des Kamerasuchers (Logo, Rahmen) */
+  --farbe-punkt: var(--signal-400);  /* Punkt im Sucher */
+  /* Alte Namen für das frühere Bogen-Motiv, zeigen jetzt auf die Sucher-Farben */
+  --farbe-bogen-1: var(--farbe-sucher);
+  --farbe-bogen-2: var(--farbe-sucher);
 
-  --farbe-footer-hintergrund: var(--ink);
-  --farbe-footer-text: var(--sand-100);
-  --farbe-footer-text-leise: var(--footer-text-soft);
+  --farbe-footer-hintergrund: var(--wald-900);
+  --farbe-footer-text: var(--lichtung-50);
+  --farbe-footer-text-leise: var(--text-auf-dunkel-leise);
 
   /* ------------------------------------------------------------------
-     3. Schriften
+     3. Schriften (Archivo, variabel in Stärke und Breite, lokal eingebunden)
      ------------------------------------------------------------------ */
-  --schrift-serif: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
-  --schrift-sans: "Source Sans 3 Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --schrift-titel: "Archivo Variable", "Arial Narrow", system-ui, sans-serif;
+  --schrift-sans: "Archivo Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --titel-breite: 115%;      /* font-stretch der Überschriften (100 % = normal, 125 % = breit) */
+  --titel-breite-hero: 125%;
+  --titel-staerke: 800;
 
   /* Fluide Schriftgrößen: kleinster Wert (Handy) … größter Wert (Desktop) */
   --text-klein: 0.9375rem;                                          /* 15 px */
@@ -85,7 +91,7 @@
   --text-ziffer: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);            /* Ziffern in Bögen */
 
   --zeilenhoehe-text: 1.6;
-  --zeilenhoehe-titel: 1.12;
+  --zeilenhoehe-titel: 1.02;
   --textbreite: 68ch;   /* maximale Zeilenlänge für Fließtext */
 
   /* ------------------------------------------------------------------
@@ -110,14 +116,14 @@
   --inhalt-max: 1180px;                 /* maximale Inhaltsbreite */
   --seitenrand: clamp(1.25rem, 4vw, 2.5rem); /* mobil 20 px */
 
-  --radius-karte: 20px;
-  --radius-klein: 10px;
-  --radius-pille: 999px;
+  --radius-karte: 0;
+  --radius-klein: 2px;
+  --radius-pille: 0;   /* Buttons sind eckig wie der Sucher */
 
   --linie-duenn: 1px;
   --fokus-breite: 3px;
 
-  --schatten-sanft: 0 1px 2px rgb(47 42 37 / 0.04), 0 8px 24px -12px rgb(47 42 37 / 0.12);
+  --schatten-sanft: none;
 
   --beruehrziel: 44px; /* Mindestgröße für Touch-Ziele */
 

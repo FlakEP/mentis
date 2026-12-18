@@ -1,9 +1,8 @@
 ---
-// Das Bogen-Motiv aus der Bildmarke als Deko.
-// art="paar": die zwei Bögen (grün/terrakotta) als Rahmen um eine Ziffer oder Initialen (Inhalt per <slot />).
-// art="trenner": ein kurzer Terrakotta-Bogen als ruhiger Abschnittstrenner.
-// Benutzt im Ablauf (Startseite), später auch für die Initialen auf „Über uns“.
-import { bogenPaar, bogenPfad } from '../lib/bogen';
+// Das Sucher-Motiv aus der Bildmarke (vier Ecken eines Kamerasuchers) als Deko.
+// art="paar": die Sucher-Ecken als Rahmen um eine Ziffer oder Initialen (Inhalt per <slot />).
+// art="trenner": ein kurzes Eckstück mit gelbem Punkt als ruhiger Abschnittstrenner.
+// Der Name „Bogen“ stammt vom früheren Logo; benutzt in Ablauf, Abschnittsköpfen, Über uns und Teasern.
 
 interface Props {
   art?: 'paar' | 'trenner';
@@ -15,31 +14,30 @@ interface Props {
 }
 
 const { art = 'paar', groesse = 64, strich = 3, class: klasse } = Astro.props;
-const [bogen1, bogen2] = bogenPaar(50, 50, 44, 0);
-// Flacher Bogen oben auf einem großen Kreis (wie ein Ausschnitt der Bildmarke)
-const trennerPfad = bogenPfad(60, 132, 120, 238, 64);
+// Ecken im 100er-Raster, Schenkellänge 28
+const ecken = 'M3 31V3h28M69 3h28v28M97 69v28H69M31 97H3V69';
 ---
 
 {
   art === 'paar' ? (
-    <span class:list={['bogenpaar', klasse]} style={`--groesse: ${groesse}px`}>
-      <svg class="bogenpaar__svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-        <path d={bogen1} class="bogenpaar__bogen bogenpaar__bogen--1" style={`stroke-width: ${strich}`} />
-        <path d={bogen2} class="bogenpaar__bogen bogenpaar__bogen--2" style={`stroke-width: ${strich}`} />
+    <span class:list={['sucherrahmen', klasse]} style={`--groesse: ${groesse}px`}>
+      <svg class="sucherrahmen__svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <path d={ecken} class="sucherrahmen__ecken" style={`stroke-width: ${strich * 1.6}`} />
       </svg>
-      <span class="bogenpaar__inhalt">
+      <span class="sucherrahmen__inhalt">
         <slot />
       </span>
     </span>
   ) : (
     <svg class:list={['trenner', klasse]} viewBox="0 0 120 30" aria-hidden="true" focusable="false">
-      <path d={trennerPfad} class="trenner__bogen" />
+      <path d="M2 28V2h26" class="trenner__ecke" />
+      <circle cx="44" cy="15" r="6" class="trenner__punkt" />
     </svg>
   )
 }
 
 <style>
-  .bogenpaar {
+  .sucherrahmen {
     position: relative;
     display: inline-grid;
     place-items: center;
@@ -48,7 +46,7 @@ const trennerPfad = bogenPfad(60, 132, 120, 238, 64);
     flex: none;
   }
 
-  .bogenpaar__svg {
+  .sucherrahmen__svg {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -56,26 +54,20 @@ const trennerPfad = bogenPfad(60, 132, 120, 238, 64);
     overflow: visible;
   }
 
-  .bogenpaar__bogen {
+  .sucherrahmen__ecken {
     fill: none;
-    stroke-linecap: round;
+    stroke: var(--farbe-sucher);
   }
 
-  .bogenpaar__bogen--1 {
-    stroke: var(--farbe-bogen-1);
-  }
-
-  .bogenpaar__bogen--2 {
-    stroke: var(--farbe-bogen-2);
-  }
-
-  .bogenpaar__inhalt {
+  .sucherrahmen__inhalt {
     position: relative;
-    font-family: var(--schrift-serif);
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    font-stretch: 115%;
     font-size: var(--text-ziffer);
     line-height: 1;
-    color: var(--farbe-text);
-    font-variant-numeric: lining-nums;
+    color: var(--farbe-titel);
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
   .trenner {
@@ -85,10 +77,13 @@ const trennerPfad = bogenPfad(60, 132, 120, 238, 64);
     overflow: visible;
   }
 
-  .trenner__bogen {
+  .trenner__ecke {
     fill: none;
-    stroke: var(--farbe-akzent);
-    stroke-width: 3;
-    stroke-linecap: round;
+    stroke: var(--farbe-sucher);
+    stroke-width: 4;
+  }
+
+  .trenner__punkt {
+    fill: var(--signal-400);
   }
 </style>

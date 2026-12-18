@@ -1,0 +1,129 @@
+---
+// Schematisches Nervennetz in Gehirnform (Knoten und Verbindungen), erzeugt in src/lib/netz.ts.
+// animiert=true: Das Netz wächst beim Hinscrollen von der Mitte nach außen, zuletzt zieht sich der
+// Sucher um den gelben Knoten zusammen (Skript src/scripts/sichtbar.ts). Ohne Animation steht es fertig da.
+// Benutzt auf der Startseite (groß, animiert) sowie als ruhige Deko in Seitenkopf und Footer.
+import { erzeugeNetz } from '../lib/netz';
+
+interface Props {
+  animiert?: boolean;
+  /** Text für Screenreader; ohne Text gilt die Grafik als reine Deko */
+  beschreibung?: string;
+  class?: string;
+}
+
+const { animiert = false, beschreibung, class: klasse } = Astro.props;
+const netz = erzeugeNetz();
+const { x, y } = netz.mitte;
+const s = 22;
+const sucher = `M${x - s} ${y - s + 12}v-12h12M${x + s - 12} ${y - s}h12v12M${x + s} ${y + s - 12}v12h-12M${x - s + 12} ${y + s}h-12v-12`;
+---
+
+<svg
+  class:list={['netz', klasse]}
+  viewBox="40 20 540 430"
+  data-sichtbar-animation={animiert ? '' : undefined}
+  role={beschreibung ? 'img' : undefined}
+  aria-label={beschreibung}
+  aria-hidden={beschreibung ? undefined : 'true'}
+  focusable="false"
+>
+  <path class="netz__linie netz__umriss" pathLength="1" d={netz.umriss}></path>
+  <path class="netz__linie netz__furche" pathLength="1" d={netz.furchen} style="--verzug: 0.3s"></path>
+  {
+    netz.wellen.map((welle, i) => (
+      <path class="netz__linie netz__kante" pathLength="1" d={welle} style={`--verzug: ${(0.2 + i * 0.45).toFixed(2)}s`} />
+    ))
+  }
+  {
+    netz.knoten.map((gruppe, i) => (
+      <g class="netz__knoten" style={`--verzug: ${(0.5 + i * 0.45).toFixed(2)}s`}>
+        {gruppe.map((k) => (
+          <circle cx={k.x} cy={k.y} r={k.r} />
+        ))}
+      </g>
+    ))
+  }
+  <circle class="netz__knoten netz__mitte" cx={x} cy={y} r="10" style="--verzug: 2.1s"></circle>
+  <path class="netz__sucher" d={sucher}></path>
+</svg>
+
+<style>
+  .netz {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .netz__linie {
+    fill: none;
+    stroke-dasharray: 1;
+  }
+
+  .netz__umriss {
+    stroke: var(--moos-500);
+    stroke-width: 2;
+  }
+
+  .netz__furche {
+    stroke: var(--wald-600);
+    stroke-width: 2;
+  }
+
+  .netz__kante {
+    stroke: var(--moos-300);
+    stroke-width: 1.3;
+  }
+
+  .netz__knoten {
+    fill: var(--lichtung-200);
+  }
+
+  .netz__mitte {
+    fill: var(--signal-400);
+  }
+
+  .netz__sucher {
+    fill: none;
+    stroke: var(--signal-400);
+    stroke-width: 3.5;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @keyframes netz-ziehen {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes netz-auftauchen {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes netz-fokus {
+    from {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .netz:global(.an) .netz__linie {
+      animation: netz-ziehen 1.6s ease-out var(--verzug, 0s) both;
+    }
+
+    .netz:global(.an) .netz__knoten {
+      animation: netz-auftauchen 0.7s ease-out var(--verzug, 0s) both;
+    }
+
+    .netz:global(.an) .netz__sucher {
+      animation: netz-fokus 1s cubic-bezier(0.2, 0.7, 0.2, 1) 2.4s both;
+    }
+  }
+</style>

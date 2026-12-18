@@ -2,7 +2,7 @@
 // Alle Funktionen laufen beim Bauen der Seite, nicht im Browser.
 
 import { getEntry } from 'astro:content';
-import { BEREICHE, SEITEN, type Bereich, type Sprache } from '../config/site';
+import { AKTIVE_BEREICHE, SEITEN, type Bereich, type Sprache } from '../config/site';
 import { erstelleUebersetzer, type Uebersetzer } from './i18n';
 
 /** t()-Funktion für eine Sprache, z. B. t('buttons.termin_anfragen'). */
@@ -51,7 +51,7 @@ export async function holeKontaktseite(sprache: Sprache) {
 /** Preise und Dauer aller drei Leistungen – automatisch aus den Leistungsseiten gelesen. */
 export async function holePreise(sprache: Sprache) {
   return Promise.all(
-    BEREICHE.map(async (bereich) => {
+    AKTIVE_BEREICHE.map(async (bereich) => {
       const seite = await holeLeistungsseite(bereich, sprache);
       return { bereich, preisAb: seite.data.preis_ab, dauer: seite.data.dauer };
     }),

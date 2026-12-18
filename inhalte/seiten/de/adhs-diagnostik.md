@@ -2,9 +2,9 @@
 # ===================================================================
 #  ADHS-DIAGNOSTIK (Deutsch)
 # ===================================================================
-seitentitel: "ADHS-Diagnostik für Erwachsene, Kinder und Jugendliche in Berlin | Mentis Uno"
-beschreibung: "Fundierte ADHS-Diagnostik in Berlin für Erwachsene, Kinder und Jugendliche. Mit kostenloser Selbsteinschätzung. Für Selbstzahler."
-selbsttests: [adhs-selbst, adhs-fremd]
+seitentitel: "ADHS-Diagnostik für Erwachsene in Berlin | Mentis Uno"
+beschreibung: "Fundierte ADHS-Diagnostik für Erwachsene in Berlin-Dahlem. Mit kostenloser Selbsteinschätzung. Für Selbstzahler."
+selbsttests: [adhs-selbst]   # adhs-fremd (Kinder) vorerst deaktiviert
 preis_ab: "450"   # nur die Zahl in Euro
 dauer: "zwei bis drei Termine"
 
@@ -25,8 +25,7 @@ Die Aufmerksamkeitsdefizit-/Hyperaktivitätsstörung (ADHS) zeigt sich durch anh
 ## Für wen ist die Diagnostik gedacht?
 
 - Erwachsene, die sich in den Beschreibungen wiedererkennen oder seit Langem mit Aufmerksamkeit und Organisation kämpfen
-- Eltern, die sich fragen, ob hinter den Schwierigkeiten ihres Kindes eine ADHS stecken könnte
-- Jugendliche, bei denen Schule oder Ausbildung zunehmend schwerfallen
+- Erwachsene, bei denen Studium, Beruf oder Alltag zunehmend schwerfallen
 - Menschen, die eine frühere Diagnose überprüfen lassen möchten
 
 ## Wie läuft die Diagnostik ab?
@@ -40,9 +39,8 @@ Die Aufmerksamkeitsdefizit-/Hyperaktivitätsstörung (ADHS) zeigt sich durch anh
 ## Was Sie mitbringen können
 
 - Schulzeugnisse, vor allem aus der Grundschulzeit
-- Frühere Befunde oder Arztberichte
-- Bei Kindern: Hefte, Beobachtungen der Schule oder Kita
+- Frühere Befunde oder Arztberichte, zum Beispiel eine Leistungsdiagnostik
 
 ## Gut zu wissen
 
-Wir verordnen keine Medikamente. Unser Befund kann aber eine Grundlage für die weitere Behandlung sein, zum Beispiel bei einer Fachärztin oder einem Facharzt für Psychiatrie bzw. Kinder- und Jugendpsychiatrie.
+Wir verordnen keine Medikamente. Unser Befund kann aber eine Grundlage für die weitere Behandlung sein, zum Beispiel bei einer Fachärztin oder einem Facharzt für Psychiatrie.

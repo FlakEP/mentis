@@ -14,8 +14,8 @@ marke:
     de: "Psychologische Diagnostik"
     en: "Psychological assessment"
   leitsatz:
-    de: "Zwei Perspektiven. Ein Mensch im Mittelpunkt."
-    en: "Two perspectives. One person at the centre."
+    de: "Genau hinsehen. Klar einordnen."
+    en: "Look closely. Assess clearly."
 
 navigation:
   start: { de: "Start", en: "Home" }
@@ -32,6 +32,12 @@ navigation:
   hauptmenue: { de: "Hauptmenü", en: "Main menu" }
   zum_inhalt: { de: "Zum Inhalt springen", en: "Skip to content" }
   auf_dieser_seite: { de: "Auf dieser Seite", en: "On this page" }
+
+# Bedienung der Bilder-Slideshow auf der Startseite (für Screenreader und Tastatur)
+slideshow:
+  bild_zeigen: { de: "Bild {nummer} von {anzahl} zeigen", en: "Show image {nummer} of {anzahl}" }
+  anhalten: { de: "Bildwechsel anhalten", en: "Pause the slideshow" }
+  fortsetzen: { de: "Bildwechsel fortsetzen", en: "Resume the slideshow" }
 
 buttons:
   termin_anfragen: { de: "Termin anfragen", en: "Request an appointment" }
@@ -172,8 +178,8 @@ kontaktformular:
 
 footer:
   kurzbeschreibung:
-    de: "Psychologische Diagnostik in Berlin – ADHS, Intelligenz und psychische Gesundheit. Für Erwachsene, Kinder und Jugendliche."
-    en: "Psychological assessment in Berlin – ADHD, intelligence and mental health. For adults, children and adolescents."
+    de: "Psychologische Diagnostik in Berlin-Dahlem – ADHS-Diagnostik für Erwachsene."
+    en: "Psychological assessment in Berlin-Dahlem – ADHD assessment for adults."
   termine: { de: "Termine nach Vereinbarung", en: "Appointments by arrangement" }
   copyright: { de: "© {jahr} Mentis Uno", en: "© {jahr} Mentis Uno" }
 

@@ -4,28 +4,41 @@
 #  Übersetzung aus dem Deutschen – bitte prüfen.
 #  Aufbau wie inhalte/seiten/de/startseite.md.
 # ===================================================================
-seitentitel: "Mentis Uno – Psychological Assessment in Berlin"
-beschreibung: "Psychological assessment in Berlin: ADHD, intelligence and clinical assessment for adults, children and adolescents. For self-paying clients."
+seitentitel: "Mentis Uno – ADHD assessment for adults in Berlin"
+beschreibung: "ADHD assessment for adults in Berlin-Dahlem: standardised tests, in-depth conversations and a written report. For self-paying clients."
 
 hero:
-  ueberschrift: "*Clarity* begins with a careful assessment."   # *Sternchen* = Akzentwort (kursiv, Terrakotta)
-  unterzeile: >-
-    Mentis Uno is a practice for psychological assessment in Berlin. We
-    look into questions around ADHD, intelligence and mental health –
-    for adults, children and adolescents.
+  ueberschrift: "ADHD assessment for adults in Berlin-Dahlem"
+  folien:
+    - bild: startbild
+      ausschnitt: "70% center"
+      titel: "Looking for calm and focus?"
+      text: "We carefully assess whether ADHD lies behind restlessness and difficulty concentrating in adults."
+    - bild: detailbild
+      ausschnitt: "center 45%"
+      titel: "We bring into focus what concerns you."
+      text: "Standardised tests, in-depth conversations and a written report that we discuss with you."
+    - bild: netzwerk
+      ausschnitt: "center"
+      titel: "Every brain is wired differently."
+      text: "That is why we look at several areas separately and distinguish ADHD from other causes."
 
-leistungen:
-  ueberschrift: "Our areas of focus"
-  karten:
-    - titel: "ADHD assessment"
-      text: "A thorough evaluation of attention, restlessness and impulsivity – for adults as well as children and adolescents."
-      link: adhs
-    - titel: "Intelligence assessment"
-      text: "A detailed picture of your cognitive strengths and weaknesses – for example if giftedness is suspected, with learning difficulties or before important decisions."
-      link: intelligenz
-    - titel: "Clinical assessment"
-      text: "A careful evaluation of emotional and psychological difficulties across a broad spectrum – as a basis for suitable next steps."
-      link: klinisch
+netz:
+  ueberschrift: "Attention has many connections"
+  text: >-
+    Concentration, planning and impulse control depend on many networks in
+    the brain. Similar difficulties can therefore have very different causes.
+    We look closely before we record a result.
+  beschreibung: "Schematic network of nerve cells in the shape of a brain"
+
+profil:
+  ueberschrift: "A profile instead of a guess"
+  text: >-
+    We examine several areas separately. This shows you where your strengths
+    lie and where difficulties arise, and lets us distinguish ADHD from other
+    causes.
+  bereiche: ["Attention", "Organisation", "Impulse control", "Working memory", "Strain"]
+  hinweis: "Schematic illustration, not real values"
 
 ablauf:
   ueberschrift: "How an assessment works with us"
@@ -51,8 +64,7 @@ gutachten:
 selbsttests_teaser:
   ueberschrift: "Would you like to assess yourself first?"
   text: >-
-    For each of our areas of focus there is a short, free questionnaire –
-    for yourself or for your child. It only takes a few minutes and gives
+    Our short, free ADHD questionnaire only takes a few minutes and gives
     you a first orientation. Your answers stay on your device.
 
 kosten:

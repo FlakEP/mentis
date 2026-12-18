@@ -10,7 +10,7 @@ import {
   HONEYPOT_NAME,
   NACHRICHT_MAX_ZEICHEN,
 } from '../config/kontaktformular';
-import { seitenUrl, type Sprache } from '../config/site';
+import { AKTIVE_BEREICHE, BEREICHE, seitenUrl, type Sprache } from '../config/site';
 import { holeKontaktdaten, uebersetzer } from '../lib/inhalte';
 import Icon from './Icon.astro';
 import Text from './Text.astro';
@@ -118,7 +118,7 @@ const ohneEndpunkt = FORMULAR_ENDPUNKT.trim() === '';
             <option value="" selected={!anliegen}>
               {t('kontaktformular.anliegen_bitte_waehlen')}
             </option>
-            {ANLIEGEN.map((wert) => (
+            {ANLIEGEN.filter((wert) => !(BEREICHE as string[]).includes(wert) || (AKTIVE_BEREICHE as string[]).includes(wert)).map((wert) => (
               <option value={t(`kontaktformular.anliegen_optionen.${wert}`)} data-wert={wert} selected={wert === anliegen}>
                 {t(`kontaktformular.anliegen_optionen.${wert}`)}
               </option>

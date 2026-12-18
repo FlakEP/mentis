@@ -9,13 +9,13 @@ import Rechtstextseite from '../components/seiten/Rechtstextseite.astro';
 import Startseite from '../components/seiten/Startseite.astro';
 import UeberUnsSeite from '../components/seiten/UeberUnsSeite.astro';
 import Wartungsseite from '../components/seiten/Wartungsseite.astro';
-import { AKTIVE_SPRACHEN, SEITEN, WARTUNGSMODUS, type SeitenId, type Sprache } from '../config/site';
+import { AKTIVE_SPRACHEN, SEITEN, WARTUNGSMODUS, istSeiteAktiv, type SeitenId, type Sprache } from '../config/site';
 
 export const getStaticPaths = (() =>
   WARTUNGSMODUS
     ? [{ params: { pfad: undefined }, props: { id: 'start' as SeitenId, sprache: 'de' as Sprache } }]
     : AKTIVE_SPRACHEN.flatMap((sprache) =>
-    (Object.keys(SEITEN) as SeitenId[]).map((id) => ({
+    (Object.keys(SEITEN) as SeitenId[]).filter(istSeiteAktiv).map((id) => ({
       // „/adhs-diagnostik/“ → „adhs-diagnostik“, „/“ → undefined (Startseite)
       params: { pfad: SEITEN[id][sprache].replace(/^\/|\/$/g, '') || undefined },
       props: { id, sprache },

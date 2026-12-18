@@ -1,7 +1,7 @@
 ---
 // Seite „nicht gefunden“ (404). Statische Hoster zeigen sie bei unbekannten Adressen an.
 // Zweisprachig auf einer Seite, weil der Hoster nicht weiß, welche Sprache gemeint war. Texte aus ui.yaml → fehlerseite.
-import HeroBoegen from '../components/HeroBoegen.astro';
+import GehirnNetz from '../components/GehirnNetz.astro';
 import Wartungsseite from '../components/seiten/Wartungsseite.astro';
 import { kontaktUrl, seitenUrl, WARTUNGSMODUS, type Sprache } from '../config/site';
 import Basis from '../layouts/Basis.astro';
@@ -19,7 +19,7 @@ const fassungen: { sprache: Sprache; t: typeof de }[] = [
 {WARTUNGSMODUS && <Wartungsseite />}
 {!WARTUNGSMODUS && (
 <Basis sprache="de" titel={de('fehlerseite.seitentitel')} beschreibung={de('fehlerseite.text')} noindex>
-  <section class="nichtgefunden" data-hero>
+  <section class="nichtgefunden dunkel dunkel--tief" data-hero>
     <div class="inhalt nichtgefunden__raster">
       <div class="nichtgefunden__texte">
         {
@@ -41,7 +41,7 @@ const fassungen: { sprache: Sprache; t: typeof de }[] = [
         }
       </div>
       <div class="nichtgefunden__grafik">
-        <HeroBoegen />
+        <GehirnNetz />
       </div>
     </div>
   </section>
