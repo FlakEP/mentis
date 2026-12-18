@@ -59,6 +59,7 @@ Die Buchung bleibt aus, bis in `src/config/buchung.ts` die Adresse des Buchungsd
 - [ ] **Zoho Mail Lite** statt Free (Free kann nicht per SMTP versenden), AVV mit Zoho abgelegt.
 - [ ] Videodienst gewählt (Vorschlag: RED connect), AVV abgeschlossen, Ablauf für den Videolink geklärt.
 - [ ] Datenschutzerklärung Abschnitt 6 (Online-Terminbuchung): Platzhalter gefüllt und geprüft.
+- [ ] Löschfrist für vergangene Termine festlegen. Der Buchungsdienst löscht vergangene Termine bisher **nicht** automatisch aus dem Kalender; entweder selbst löschen oder die automatische Löschung nachrüsten lassen.
 - [ ] **Buchungsbedingungen** prüfen lassen: Rechnung nach dem Termin, kostenfreie Absage bis 48 Stunden vorher, Regel bei späterer Absage oder Nichterscheinen (Platzhalter in `inhalte/seiten/de/buchung.md`).
 - [ ] Klären, ob für die online gebuchten Termine eine **Widerrufsbelehrung** nötig ist. Für Behandlungsverträge (§ 630a BGB) gilt das Widerrufsrecht für Fernabsatzverträge nach § 312 Abs. 2 Nr. 7 BGB in der Regel nicht. Der Knopf „Zahlungspflichtig buchen“ (§ 312j BGB) bleibt trotzdem.
 - [ ] Preise und Bausteine der Pakete in `inhalte/pakete.yaml` festgelegt, ebenso Dauer des Erstgesprächs (auch `DAUER_MINUTEN` auf dem Server).
