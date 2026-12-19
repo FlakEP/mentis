@@ -3,7 +3,8 @@
 // Zweisprachig auf einer Seite, weil der Hoster nicht weiß, welche Sprache gemeint war. Texte aus ui.yaml → fehlerseite.
 import GehirnNetz from '../components/GehirnNetz.astro';
 import Wartungsseite from '../components/seiten/Wartungsseite.astro';
-import { kontaktUrl, seitenUrl, WARTUNGSMODUS, type Sprache } from '../config/site';
+import { seitenUrl, WARTUNGSMODUS, type Sprache } from '../config/site';
+import TerminKnopf from '../components/TerminKnopf.astro';
 import Basis from '../layouts/Basis.astro';
 import { uebersetzer } from '../lib/inhalte';
 
@@ -31,10 +32,7 @@ const fassungen: { sprache: Sprache; t: typeof de }[] = [
                 <a class="button button--primaer" href={seitenUrl('start', sprache)}>
                   {t('fehlerseite.zur_startseite')}
                 </a>
-                {/* Der Dialog ist deutsch – die englische Fassung führt direkt zur englischen Kontaktseite */}
-                <a class="button button--sekundaer" href={kontaktUrl(sprache)} data-kontakt-oeffnen={sprache === 'de' ? '' : undefined}>
-                  {t('buttons.termin_anfragen')}
-                </a>
+                <TerminKnopf sprache={sprache} sekundaer />
               </div>
             </div>
           ))

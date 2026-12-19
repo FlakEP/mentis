@@ -237,6 +237,12 @@ export const uiSchema = z.strictObject({
     cta_text: zweisprachig,
   }),
   krisenhinweis: z.strictObject({ ueberschrift: zweisprachig, text: zweisprachig }),
+  buchungsblock: z.strictObject({
+    ueberschrift: zweisprachig,
+    text: zweisprachig,
+    frage: zweisprachig,
+    kontakt: zweisprachig,
+  }),
   kontaktformular: z.strictObject({
     ueberschrift: zweisprachig,
     einleitung: zweisprachig,

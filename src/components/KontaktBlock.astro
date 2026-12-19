@@ -1,8 +1,10 @@
 ---
-// Kontaktblock am Ende jeder Seite (außer Kontakt, Impressum, Datenschutz): Einladungstext links,
-// das Formular direkt daneben. Auf Leistungsseiten ist das passende Anliegen schon ausgewählt.
+// Kontaktblock am Ende jeder Seite (außer Kontakt, Impressum, Datenschutz). Ist die Online-Buchung eingeschaltet,
+// lädt er zur Buchung ein (Button + Link zur Kontaktseite); sonst Einladungstext links und das Formular daneben.
+// Auf Leistungsseiten ist im Formular das passende Anliegen schon ausgewählt.
 // Benutzt auf der Startseite und den Unterseiten.
-import { ANKER, type Sprache } from '../config/site';
+import { ANKER, buchungUrl, seitenUrl, type Sprache } from '../config/site';
+import { BUCHUNG_AKTIV } from '../config/buchung';
 import GehirnNetz from './GehirnNetz.astro';
 import { uebersetzer } from '../lib/inhalte';
 import KontaktFormular from './KontaktFormular.astro';
@@ -20,6 +22,21 @@ const t = await uebersetzer(sprache);
 
 <section class="abschnitt kontaktblock" id={ANKER.kontakt} aria-labelledby="kontaktblock-titel">
   <div class="inhalt">
+    {BUCHUNG_AKTIV ? (
+    <div class="kontaktblock__karte kontaktblock__karte--buchung">
+      <div class="kontaktblock__text">
+        <h2 id="kontaktblock-titel">{t('buchungsblock.ueberschrift')}</h2>
+        <p class="kontaktblock__einleitung">{t('buchungsblock.text')}</p>
+        <p class="kontaktblock__aktionen">
+          <a class="button button--primaer" href={buchungUrl(sprache)}>{t('buttons.erstgespraech_buchen')}</a>
+        </p>
+        <p class="kontaktblock__frage">
+          {t('buchungsblock.frage')} <a href={seitenUrl('kontakt', sprache)}>{t('buchungsblock.kontakt')}</a>
+        </p>
+      </div>
+      <div class="kontaktblock__deko kontaktblock__deko--rechts"><GehirnNetz /></div>
+    </div>
+    ) : (
     <div class="kontaktblock__karte">
       <div class="kontaktblock__text">
         <h2 id="kontaktblock-titel">{t('kontaktformular.ueberschrift')}</h2>
@@ -30,6 +47,7 @@ const t = await uebersetzer(sprache);
         <KontaktFormular sprache={sprache} kennung="block" anliegen={anliegen} />
       </div>
     </div>
+    )}
   </div>
 </section>
 
@@ -77,6 +95,25 @@ const t = await uebersetzer(sprache);
   @media (min-width: 60em) {
     .kontaktblock__deko {
       display: block;
+    }
+  }
+
+  .kontaktblock__aktionen {
+    margin-top: var(--raum-s);
+  }
+
+  .kontaktblock__frage {
+    color: var(--farbe-text-leise);
+  }
+
+  @media (min-width: 60em) {
+    .kontaktblock__karte--buchung {
+      align-items: center;
+    }
+
+    .kontaktblock__deko--rechts {
+      justify-self: end;
+      margin-top: 0;
     }
   }
 

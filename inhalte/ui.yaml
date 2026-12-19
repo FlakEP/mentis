@@ -143,6 +143,15 @@ krisenhinweis:
       0800 111 0 222 or 116 123. Children and young people can call the Nummer
       gegen Kummer on 116 111; parents can call 0800 111 0 550.
 
+# Block am Seitenende, solange die Online-Buchung eingeschaltet ist (statt des Formulars „Termin anfragen“)
+buchungsblock:
+  ueberschrift: { de: "Erstgespräch buchen", en: "Book an initial consultation" }
+  text:
+    de: "Wählen Sie online einen freien Termin, vor Ort in Berlin-Dahlem oder per Video. Die Bestätigung erhalten Sie per E-Mail."
+    en: "Choose a free slot online, in person in Berlin-Dahlem or by video. You will receive the confirmation by email."
+  frage: { de: "Sie haben vorab eine Frage?", en: "Do you have a question first?" }
+  kontakt: { de: "Schreiben Sie uns", en: "Write to us" }
+
 kontaktformular:
   ueberschrift: { de: "Termin anfragen", en: "Request an appointment" }
   einleitung:
