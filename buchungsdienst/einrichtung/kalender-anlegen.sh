@@ -4,7 +4,8 @@
 # Fragt nach dem Passwort dieser Person (aus radicale/benutzer). Mehrfaches Aufrufen schadet nicht.
 set -eu
 PERSON="$1"
-. ./.env
+# Nur die Kalender-Adresse aus .env lesen (die Datei enthält Werte mit Leerzeichen, darum nicht „source“)
+DOMAIN_KALENDER=$(sed -n 's/^DOMAIN_KALENDER=//p' .env)
 printf 'Passwort für %s: ' "$PERSON"; stty -echo; read -r PASSWORT; stty echo; echo
 for KALENDER in verfuegbar termine; do
   NAME=$( [ "$KALENDER" = verfuegbar ] && echo "Verfügbar für Erstgespräche" || echo "Termine" )
