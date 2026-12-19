@@ -24,6 +24,7 @@ navigation:
   klinisch: { de: "Klinische Diagnostik", en: "Clinical assessment" }
   ueber_uns: { de: "Über uns", en: "About us" }
   kontakt: { de: "Kontakt", en: "Contact" }
+  pakete: { de: "Pakete & Preise", en: "Packages & prices" }
   impressum: { de: "Impressum", en: "Legal notice" }
   datenschutz: { de: "Datenschutz", en: "Privacy" }
   sprache_wechseln: { de: "English", en: "Deutsch" }
@@ -42,6 +43,7 @@ slideshow:
 buttons:
   termin_anfragen: { de: "Termin anfragen", en: "Request an appointment" }
   erstgespraech_buchen: { de: "Erstgespräch buchen", en: "Book initial consultation" }
+  paket_zusammenstellen: { de: "Paket zusammenstellen", en: "Put together your package" }
   selbsttest_starten: { de: "Kostenlose Selbsteinschätzung", en: "Free self-assessment" }
   mehr_erfahren: { de: "Mehr erfahren", en: "Learn more" }
   weiter: { de: "Weiter", en: "Next" }

@@ -183,6 +183,7 @@ export const uiSchema = z.strictObject({
     klinisch: zweisprachig,
     ueber_uns: zweisprachig,
     kontakt: zweisprachig,
+    pakete: zweisprachig,
     impressum: zweisprachig,
     datenschutz: zweisprachig,
     sprache_wechseln: zweisprachig,
@@ -200,6 +201,7 @@ export const uiSchema = z.strictObject({
   buttons: z.strictObject({
     termin_anfragen: zweisprachig,
     erstgespraech_buchen: zweisprachig,
+    paket_zusammenstellen: zweisprachig,
     selbsttest_starten: zweisprachig,
     mehr_erfahren: zweisprachig,
     weiter: zweisprachig,

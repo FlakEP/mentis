@@ -12,6 +12,13 @@ const BUCHUNG_API_LIVE: string = '';
 /** Die Vorschau (VORSCHAU=1) bekommt die Adresse beim Bauen über die Umgebungsvariable BUCHUNG_API. */
 export const BUCHUNG_API: string = process.env.BUCHUNG_API ?? BUCHUNG_API_LIVE;
 
+/**
+ * Ist die Online-Buchung eingeschaltet? Dann führen die Haupt-Buttons („Erstgespräch buchen“) zur Buchungsseite,
+ * sonst öffnen sie wie bisher die Terminanfrage. 'demo' zählt nur beim lokalen Ansehen.
+ */
+export const BUCHUNG_AKTIV: boolean =
+  BUCHUNG_API.trim() !== '' && (BUCHUNG_API.trim() !== 'demo' || import.meta.env.DEV);
+
 /** Wie viele Tage die Terminauswahl auf einmal zeigt (eine Woche, Montag bis Sonntag). */
 export const TAGE_PRO_ANSICHT = 7;
 

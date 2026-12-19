@@ -1,22 +1,19 @@
 ---
-// Feste Leiste am unteren Bildschirmrand (nur Handys) mit dem Button „Termin anfragen“.
+// Feste Leiste am unteren Bildschirmrand (nur Handys) mit dem Termin-Button (TerminKnopf).
 // Erscheint erst, wenn der Hero bzw. Seitenkopf (Element mit data-hero) aus dem Bild gescrollt ist.
 // Ohne JavaScript ist sie immer sichtbar. Benutzt in src/layouts/Basis.astro.
-import { kontaktUrl, type Sprache } from '../config/site';
-import { uebersetzer } from '../lib/inhalte';
+import type { Sprache } from '../config/site';
+import TerminKnopf from './TerminKnopf.astro';
 
 interface Props {
   sprache: Sprache;
 }
 
 const { sprache } = Astro.props;
-const t = await uebersetzer(sprache);
 ---
 
 <div class="mobilleiste" data-mobilleiste data-sperrbar>
-  <a class="button button--primaer mobilleiste__button" href={kontaktUrl(sprache)} data-kontakt-oeffnen>
-    {t('buttons.termin_anfragen')}
-  </a>
+  <TerminKnopf sprache={sprache} class="mobilleiste__button" />
 </div>
 
 <style>
