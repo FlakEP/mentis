@@ -4,7 +4,7 @@
 // Alle Texte kommen aus inhalte/selbsttests/*.yaml und ui.yaml. Die Bedienung steuert src/scripts/selbsttest.ts.
 // Nichts wird gespeichert oder übertragen: Die Antworten leben nur in einer Variablen im Browser.
 // ÄNDERN: Welche Fragebögen erscheinen, steht im Frontmatter der Leistungsseite (Feld „selbsttests“).
-import { ANKER, buchungUrl, kontaktUrl, type Bereich, type Sprache } from '../config/site';
+import { ANKER, buchungUrl, type Bereich, type Sprache } from '../config/site';
 import { skalaVon } from '../lib/auswertung';
 import { holeSelbsttests, uebersetzer } from '../lib/inhalte';
 import Bogen from './Bogen.astro';
@@ -171,14 +171,6 @@ const auswertungsDaten = (test: (typeof fragebogen)[number]) =>
                   <div class="st__cta-knoepfe">
                     <a class="button button--primaer" href={buchungUrl(sprache)}>
                       {t('buttons.erstgespraech_buchen')}
-                    </a>
-                    <a
-                      class="button button--sekundaer"
-                      href={kontaktUrl(sprache, test.bereich)}
-                      data-kontakt-oeffnen
-                      data-anliegen={test.bereich}
-                    >
-                      {t('buttons.termin_anfragen')}
                     </a>
                     <button type="button" class="button button--sekundaer" data-neustart>
                       {t('buttons.neu_starten')}

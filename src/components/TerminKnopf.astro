@@ -1,6 +1,6 @@
 ---
 // Haupt-Button für einen Termin: „Erstgespräch buchen“ (Buchungsseite), solange die Online-Buchung eingeschaltet ist,
-// sonst „Termin anfragen“ (Kontaktdialog). Benutzt in Header, MobilLeiste und HeroSlideshow.
+// sonst „Termin anfragen“ (Kontaktdialog). Benutzt in Header, MobilLeiste, HeroSlideshow und auf der 404-Seite.
 import { buchungUrl, kontaktUrl, type Sprache } from '../config/site';
 import { BUCHUNG_AKTIV } from '../config/buchung';
 import { uebersetzer } from '../lib/inhalte';
@@ -8,11 +8,13 @@ import { uebersetzer } from '../lib/inhalte';
 interface Props {
   sprache: Sprache;
   class?: string;
+  /** Als zweitrangiger Button darstellen (z. B. neben „Zur Startseite“) */
+  sekundaer?: boolean;
 }
 
-const { sprache, class: klasse = '' } = Astro.props;
+const { sprache, class: klasse = '', sekundaer = false } = Astro.props;
 const t = await uebersetzer(sprache);
-const css = `button button--primaer ${klasse}`.trim();
+const css = `button ${sekundaer ? 'button--sekundaer' : 'button--primaer'} ${klasse}`.trim();
 ---
 
 {
