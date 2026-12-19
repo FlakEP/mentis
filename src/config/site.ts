@@ -19,7 +19,15 @@ export const ENGLISCH_AKTIV = true;
  * veröffentlicht (Texte in inhalte/ui.yaml → wartung). Alle Inhalte und Seiten bleiben im Projekt erhalten.
  * ÄNDERN: auf `false` setzen und hochladen – dann ist die vollständige Website wieder online.
  */
-export const WARTUNGSMODUS = true;
+const WARTUNGSMODUS_AN = true;
+
+/**
+ * Die passwortgeschützte Vorschau (vorschau.mentis.uno) wird mit VORSCHAU=1 gebaut und zeigt die
+ * vollständige Website, auch solange der Wartungsmodus an ist (siehe buchungsdienst/einrichtung/website-bauen.sh).
+ */
+export const VORSCHAU = process.env.VORSCHAU === '1';
+
+export const WARTUNGSMODUS = WARTUNGSMODUS_AN && !VORSCHAU;
 
 /** Sprachen, für die Seiten gebaut werden. */
 export const AKTIVE_SPRACHEN: Sprache[] = ENGLISCH_AKTIV ? ['de', 'en'] : ['de'];

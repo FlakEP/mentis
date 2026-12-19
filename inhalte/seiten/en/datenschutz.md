@@ -29,7 +29,7 @@ Email: anfragen@mentis.uno
 
 ## 3. Hosting
 
-This website is hosted by statichost.eu, a provider based in Sweden. The servers are located in the European Union. When you visit the website, the host processes technically necessary data so that the pages can be delivered. This includes in particular your IP address. According to its own information, statichost.eu uses the IP address only to deliver the pages and does not store any personal data in server logs.
+This website runs on our own server, rented from netcup GmbH, Emmy-Noether-Str. 10, 76131 Karlsruhe, Germany. The server is located in a data centre in Nuremberg. When you visit the website, technically necessary data is processed so that the pages can be delivered. This includes in particular your IP address. We do not keep access logs containing IP addresses.
 
 The legal basis is our legitimate interest in providing the website securely and reliably (Art. 6(1)(f) of the EU General Data Protection Regulation – GDPR, German: DSGVO). A data processing agreement pursuant to Art. 28 GDPR has been concluded with the host.
 
@@ -61,7 +61,7 @@ When you book an initial consultation online, we process the details you provide
 
 Booking an initial consultation for an assessment may already allow conclusions about your health (Art. 9 GDPR). The legal basis is therefore your explicit consent (Art. 6(1)(a) and Art. 9(2)(a) GDPR), which you give when booking, as well as the initiation and performance of the treatment contract (Art. 6(1)(b) and Art. 9(2)(h) GDPR).
 
-Bookings are handled by our own booking service at termine.mentis.uno. It runs on a server operated by [[PLATZHALTER: Serveranbieter mit Anschrift, z. B. Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen]] in a data centre in Germany. We have concluded a data processing agreement with the provider (Art. 28 GDPR). Your details are stored there only in our appointment calendar. The booking service sets no cookies and does not log any content or IP addresses.
+Bookings are handled by our own booking service at termine.mentis.uno. It runs on the same server as the website, rented from netcup GmbH, Emmy-Noether-Str. 10, 76131 Karlsruhe, in a data centre in Nuremberg (see section 3). We have concluded a data processing agreement with the provider (Art. 28 GDPR). Your details are stored there only in our appointment calendar. The booking service sets no cookies and does not log any content or IP addresses.
 
 After booking, you receive an email with a link to confirm, reschedule or cancel the appointment. If the appointment is not confirmed within 30 minutes, we delete the provisional booking automatically. The emails are sent via our email provider (see section 5).
 

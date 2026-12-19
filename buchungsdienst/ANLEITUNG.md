@@ -12,7 +12,8 @@ Stunden. Wo etwas eingetippt wird, steht es in einem grauen Kasten.
   unter `https://termine.mentis.uno/intern`.
 - **Caddy**: sorgt für HTTPS.
 
-Die Website bleibt bei statichost.eu. Nur die Buchung spricht mit diesem Server.
+Seit Dezember 2026 liefert derselbe Server auch die Website aus (mentis.uno und die passwortgeschützte Vorschau
+vorschau.mentis.uno), siehe Abschnitt „Website auf dem Server“.
 
 ## 1. Server mieten
 
@@ -107,10 +108,49 @@ Ganztägige Einträge im Kalender „Termine“ (z. B. Urlaub) sperren den Tag.
 In `src/config/buchung.ts` eintragen:
 
 ```
-export const BUCHUNG_API: string = 'https://termine.mentis.uno';
+const BUCHUNG_API_LIVE: string = 'https://termine.mentis.uno';
 ```
 
 Erst einschalten, wenn die Antwort der Kammer da ist und die Rechtstexte angepasst sind.
+
+## Website auf dem Server
+
+Caddy liefert die fertig gebaute Website aus. `website-bauen.sh` baut sie in zwei Fassungen nach `einrichtung/website/`:
+
+- **live** für `mentis.uno` (genau wie im Repository eingestellt, also auch mit Wartungsmodus)
+- **vorschau** für `vorschau.mentis.uno`: die vollständige Website ohne Wartungsmodus und mit echter Buchung,
+  geschützt mit Benutzername `vorschau` und Passwort. Suchmaschinen werden ausgesperrt.
+
+Einmalig einrichten (im Ordner `einrichtung`):
+
+1. Bei Cloudflare einen **A**-Eintrag `vorschau` → IP-Adresse des Servers anlegen (graue Wolke, ohne Proxy).
+2. Zugang zur Vorschau anlegen (das Passwort landet in `~/zugangsdaten.txt`):
+   ```
+   PW=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 20)
+   printf 'basic_auth {\n\tvorschau %s\n}\n' "$(docker run --rm caddy:2-alpine caddy hash-password --plaintext "$PW")" > vorschau-zugang.caddy
+   printf 'vorschau: %s\n' "$PW" >> ~/zugangsdaten.txt; unset PW
+   ```
+   Wichtig: Diese Datei muss vor dem nächsten `docker compose up` existieren, sonst startet Caddy nicht.
+3. Solange getestet wird, Buchungen von der Vorschau aus erlauben (die Links in den E-Mails führen dann auch dorthin):
+   ```
+   sed -i 's|^WEBSITE=.*|WEBSITE=https://vorschau.mentis.uno|' .env
+   ```
+4. Bauen, Caddy neu starten und den automatischen Neubau einschalten:
+   ```
+   ./website-bauen.sh
+   docker compose up -d --force-recreate
+   cp systemd/website-bauen.* /etc/systemd/system/ && systemctl daemon-reload && systemctl enable --now website-bauen.timer
+   ```
+   Danach prüft der Server alle fünf Minuten, ob es neue Commits in `main` gibt, und baut die Website dann neu.
+5. Wenn die Vorschau passt: bei Cloudflare die Einträge für `mentis.uno` und `www` auf **A** → IP-Adresse des
+   Servers ändern (graue Wolke). Die Einträge für E-Mail (MX, TXT) nicht anfassen. Danach die Site bei statichost.eu
+   löschen.
+6. In Forminit `vorschau.mentis.uno` bei den erlaubten Domains ergänzen, damit das Kontaktformular in der Vorschau geht.
+
+**Livegang:** `WEBSITE=https://mentis.uno` in `.env` zurücksetzen und `docker compose up -d --force-recreate`, dann
+in der Website den Wartungsmodus ausschalten und `BUCHUNG_API_LIVE` setzen (Abschnitt 9).
+
+Von Hand neu bauen: `./website-bauen.sh` · Letzte automatische Läufe ansehen: `journalctl -u website-bauen -n 20`
 
 ## Pflege
 

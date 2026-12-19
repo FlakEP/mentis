@@ -1,4 +1,4 @@
-# Startet auf dem Server drei Container: Caddy (HTTPS), den Buchungsdienst und Radicale (Kalender).
+# Startet auf dem Server drei Container: Caddy (HTTPS und Website), den Buchungsdienst und Radicale (Kalender).
 # Aufruf auf dem Server im Ordner einrichtung/: docker compose up -d --build  (siehe ANLEITUNG.md)
 services:
   caddy:
@@ -7,6 +7,8 @@ services:
     ports: ["80:80", "443:443"]
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./vorschau-zugang.caddy:/etc/caddy/vorschau-zugang.caddy:ro
+      - ./website:/srv:ro
       - caddy-daten:/data
     env_file: .env
 
