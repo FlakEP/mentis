@@ -5,6 +5,8 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 COPY src ./src
 COPY intern ./intern
+# Datenordner vorab anlegen, damit das Docker-Volume dem Benutzer „node“ gehört (sonst fehlen Schreibrechte)
+RUN mkdir -p /daten && chown node:node /daten
 USER node
 ENV NODE_ENV=production
 EXPOSE 8080
