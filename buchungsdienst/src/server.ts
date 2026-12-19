@@ -50,7 +50,8 @@ const radicale = {
 };
 const kalender = new RadicaleKalender(radicale);
 const speicher = new DateiSpeicher(join(umgebung('DATEN_ORDNER', '/daten'), 'buchungsdienst.json'));
-const post = process.env.SMTP_HOST
+// Ohne SMTP-Passwort (z. B. vor dem Wechsel auf Zoho Mail Lite) werden E-Mails nur angekündigt, nicht verschickt.
+const post = process.env.SMTP_HOST && process.env.SMTP_PASSWORT
   ? new SmtpPostausgang({
       host: umgebung('SMTP_HOST'),
       port: zahl('SMTP_PORT', 465),
