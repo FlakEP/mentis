@@ -1,9 +1,11 @@
 ---
-// Kopfzeile jeder Seite: Logo, Hauptnavigation und der Button „Termin anfragen“ (Sprachumschalter: oben in der
+// Kopfzeile jeder Seite: Logo, Hauptnavigation (mit „Pakete & Preise“) und der Termin-Button (TerminKnopf) (Sprachumschalter: oben in der
 // Selbstzahler-Leiste, auf Handys im Menü).
 // Bleibt beim Scrollen oben stehen. Auf kleineren Bildschirmen wird die Navigation zum Menü (Burger).
 // Benutzt in src/layouts/Basis.astro.
-import { HAUPTNAVIGATION, kontaktUrl, seitenUrl, type SeitenId, type Sprache } from '../config/site';
+import { ANKER, HAUPTNAVIGATION, seitenUrl, type SeitenId, type Sprache } from '../config/site';
+import { holePakete } from '../lib/inhalte';
+import TerminKnopf from './TerminKnopf.astro';
 import { uebersetzer } from '../lib/inhalte';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
@@ -19,6 +21,8 @@ interface Props {
 
 const { sprache, seite, aktuell } = Astro.props;
 const t = await uebersetzer(sprache);
+// „Pakete & Preise“ steht direkt hinter der Leistung, für die es einen Paketrechner gibt (inhalte/pakete.yaml)
+const paketBereich = (await holePakete()).pakete.map((p) => p.bereich).find((b) => HAUPTNAVIGATION.includes(b));
 ---
 
 <header class="kopf" data-kopf>
@@ -46,26 +50,31 @@ const t = await uebersetzer(sprache);
       <ul class="kopf__liste" role="list">
         {
           HAUPTNAVIGATION.map((id) => (
+            <>
             <li>
               <a class="kopf__link" href={seitenUrl(id, sprache)} aria-current={id === aktuell ? 'page' : undefined}>
                 {t(`navigation.${id}`)}
               </a>
             </li>
+            {id === paketBereich && (
+              <li>
+                <a class="kopf__link" href={`${seitenUrl(id, sprache)}#${ANKER.kosten}`}>
+                  {t('navigation.pakete')}
+                </a>
+              </li>
+            )}
+            </>
           ))
         }
       </ul>
       <div class="kopf__menue-fuss">
-        <a class="button button--primaer kopf__menue-cta" href={kontaktUrl(sprache)} data-kontakt-oeffnen>
-          {t('buttons.termin_anfragen')}
-        </a>
+        <TerminKnopf sprache={sprache} class="kopf__menue-cta" />
         <Sprachumschalter sprache={sprache} seite={seite} />
       </div>
     </nav>
 
     <div class="kopf__aktionen">
-      <a class="button button--primaer button--klein kopf__cta" href={kontaktUrl(sprache)} data-kontakt-oeffnen>
-        {t('buttons.termin_anfragen')}
-      </a>
+      <TerminKnopf sprache={sprache} class="button--klein kopf__cta" />
     </div>
   </div>
 </header>

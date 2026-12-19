@@ -1,0 +1,24 @@
+---
+// Haupt-Button für einen Termin: „Erstgespräch buchen“ (Buchungsseite), solange die Online-Buchung eingeschaltet ist,
+// sonst „Termin anfragen“ (Kontaktdialog). Benutzt in Header, MobilLeiste und HeroSlideshow.
+import { buchungUrl, kontaktUrl, type Sprache } from '../config/site';
+import { BUCHUNG_AKTIV } from '../config/buchung';
+import { uebersetzer } from '../lib/inhalte';
+
+interface Props {
+  sprache: Sprache;
+  class?: string;
+}
+
+const { sprache, class: klasse = '' } = Astro.props;
+const t = await uebersetzer(sprache);
+const css = `button button--primaer ${klasse}`.trim();
+---
+
+{
+  BUCHUNG_AKTIV ? (
+    <a class={css} href={buchungUrl(sprache)}>{t('buttons.erstgespraech_buchen')}</a>
+  ) : (
+    <a class={css} href={kontaktUrl(sprache)} data-kontakt-oeffnen>{t('buttons.termin_anfragen')}</a>
+  )
+}

@@ -1,8 +1,9 @@
 ---
 // Kostenabschnitt der Startseite (Anker #kosten): die drei „ab“-Preise, automatisch aus den
-// Leistungsseiten gelesen (Feld preis_ab), dazu der Selbstzahler-Langtext und der Hinweis auf den Kostenvoranschlag.
+// Leistungsseiten gelesen (Feld preis_ab), dazu der Selbstzahler-Langtext, der Hinweis auf den Kostenvoranschlag
+// und, falls es einen Paketrechner gibt, der Button „Paket zusammenstellen“.
 import { ANKER, seitenUrl, type Sprache } from '../config/site';
-import { holePreise, uebersetzer } from '../lib/inhalte';
+import { holePakete, holePreise, uebersetzer } from '../lib/inhalte';
 import Icon from './Icon.astro';
 import Preis from './Preis.astro';
 import AbschnittsKopf from './AbschnittsKopf.astro';
@@ -15,6 +16,8 @@ interface Props {
 const { sprache, ueberschrift } = Astro.props;
 const t = await uebersetzer(sprache);
 const preise = await holePreise(sprache);
+// Gibt es einen Paketrechner (inhalte/pakete.yaml), führt ein Button direkt dorthin
+const paketBereich = (await holePakete()).pakete.map((p) => p.bereich).find((b) => preise.some((p) => p.bereich === b));
 ---
 
 <section class="abschnitt" id={ANKER.kosten} aria-labelledby="kosten-titel">
@@ -38,6 +41,15 @@ const preise = await holePreise(sprache);
         ))
       }
     </ul>
+    {
+      paketBereich && (
+        <p class="kosten__paket">
+          <a class="button button--primaer" href={`${seitenUrl(paketBereich, sprache)}#${ANKER.kosten}`}>
+            {t('buttons.paket_zusammenstellen')}
+          </a>
+        </p>
+      )
+    }
   </div>
 </section>
 
@@ -77,6 +89,10 @@ const preise = await holePreise(sprache);
     .kosten__liste {
       margin-top: calc(var(--raum-2xl) + var(--raum-s));
     }
+  }
+
+  .kosten__paket {
+    grid-column: -2 / -1;
   }
 
   .kosten__eintrag {
