@@ -174,15 +174,17 @@ Solange der Wartungsmodus eingeschaltet ist, wird statt der Website nur eine sch
 **Umschalten** in `src/config/site.ts`:
 
 ```ts
-export const WARTUNGSMODUS = true;   // Platzhalterseite online
-export const WARTUNGSMODUS = false;  // vollständige Website online
+const WARTUNGSMODUS_AN = true;   // Platzhalterseite online
+const WARTUNGSMODUS_AN = false;  // vollständige Website online
 ```
 
-Danach speichern und in den Zweig `main` hochladen – statichost.eu veröffentlicht den neuen Stand automatisch. Die Texte der Platzhalterseite stehen in `inhalte/ui.yaml` unter `wartung`. `npm run check:livegang` meldet einen Fehler, solange der Wartungsmodus an ist.
+Danach speichern und in den Zweig `main` hochladen – der Server baut und veröffentlicht den neuen Stand innerhalb von etwa fünf Minuten (siehe `buchungsdienst/ANLEITUNG.md`, Abschnitt „Website auf dem Server“). Die Texte der Platzhalterseite stehen in `inhalte/ui.yaml` unter `wartung`. `npm run check:livegang` meldet einen Fehler, solange der Wartungsmodus an ist.
 
 ---
 
 ## Veröffentlichen bei statichost.eu
+
+> Seit Dezember 2026 läuft die Website auf dem eigenen Server bei netcup (siehe `buchungsdienst/ANLEITUNG.md`, Abschnitt „Website auf dem Server“). Dieser Abschnitt bleibt als Ausweg, falls ihr wieder zu einem Hoster für statische Seiten wechseln wollt.
 
 Die Bau-Einstellungen stehen in **`statichost.yml`** im Hauptordner (Node.js 22, `npm ci && npm run build`, veröffentlicht wird `dist/`). Im Dashboard von statichost.eu muss deshalb nichts weiter eingestellt werden. Die Website läuft aber auch auf jedem anderen Hoster für statische Seiten (Build-Befehl `npm run build`, Ausgabeordner `dist`).
 

@@ -1,9 +1,28 @@
 # HTTPS und Weiterleitung. Zertifikate holt Caddy automatisch (Let's Encrypt).
-# DOMAIN_TERMINE und DOMAIN_KALENDER stehen in .env, z. B. termine.mentis.uno und kalender.mentis.uno.
+# Domains stehen in .env (DOMAIN_TERMINE, DOMAIN_KALENDER; DOMAIN_WEBSITE und DOMAIN_VORSCHAU mit Standardwerten).
+# Die Website liegt fertig gebaut in einrichtung/website/ (live und vorschau, siehe website-bauen.sh).
 {
 	# Keine Zugriffsprotokolle mit IP-Adressen
 	log {
 		level ERROR
+	}
+}
+
+# Gemeinsame Einstellungen für beide Fassungen der Website
+(website) {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+	}
+	# Dateien mit Prüfsumme im Namen ändern sich nie und dürfen lange zwischengespeichert werden
+	header /_astro/* Cache-Control "public, max-age=31536000, immutable"
+	file_server
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
 	}
 }
 
@@ -21,4 +40,22 @@
 {$DOMAIN_KALENDER} {
 	header Strict-Transport-Security "max-age=31536000"
 	reverse_proxy radicale:5232
+}
+
+# Öffentliche Website
+{$DOMAIN_WEBSITE:mentis.uno} {
+	root * /srv/live
+	import website
+}
+
+www.{$DOMAIN_WEBSITE:mentis.uno} {
+	redir https://{$DOMAIN_WEBSITE:mentis.uno}{uri} permanent
+}
+
+# Passwortgeschützte Vorschau der vollständigen Website (ohne Wartungsmodus, mit echter Buchung)
+{$DOMAIN_VORSCHAU:vorschau.mentis.uno} {
+	import /etc/caddy/vorschau-zugang.caddy
+	header X-Robots-Tag "noindex, nofollow"
+	root * /srv/vorschau
+	import website
 }

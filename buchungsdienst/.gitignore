@@ -1,3 +1,7 @@
 node_modules/
 # Passwörter der Kalender-Benutzer (nur auf dem Server)
 einrichtung/radicale/benutzer
+# Zugang zur Vorschau (Passwort-Hash, nur auf dem Server)
+einrichtung/vorschau-zugang.caddy
+# Fertig gebaute Website (entsteht auf dem Server durch website-bauen.sh)
+einrichtung/website/

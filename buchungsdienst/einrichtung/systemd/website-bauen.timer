@@ -1,0 +1,10 @@
+# Startet website-bauen.service alle fünf Minuten.
+[Unit]
+Description=Mentis Uno: alle fünf Minuten nach neuen Commits sehen
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target

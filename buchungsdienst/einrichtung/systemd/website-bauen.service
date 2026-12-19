@@ -1,0 +1,10 @@
+# Baut die Website neu, wenn es im Repository neue Commits gibt. Gestartet von website-bauen.timer.
+# Einrichtung: siehe buchungsdienst/ANLEITUNG.md, Abschnitt „Website auf dem Server“.
+[Unit]
+Description=Mentis Uno: Website bei neuen Commits neu bauen
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/root/mentis/buchungsdienst/einrichtung/website-bauen.sh --wenn-neu
